@@ -20,11 +20,27 @@ const supportsWebGL = () => {
   }
 };
 
+const isMobileDevice = () => {
+  const width = window.innerWidth || 1280;
+  const isCoarse = Boolean(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+  return width < 900 || (isCoarse && width < 1024);
+};
+
 const bootUniverse = async () => {
   const bridge = window.UniverseController;
   const canvas = document.getElementById('universe-canvas');
 
   if (!canvas || !bridge) return;
+
+  // En móviles priorizar fluidez táctil y audio continuo: usar capas 100% compositor CSS sin WebGL
+  if (isMobileDevice()) {
+    if (document.body) {
+      document.body.classList.add('is-mobile-compositor');
+    }
+    bridge.__markFallback('mobile-compositor');
+    window.dispatchEvent(new CustomEvent('universe:ready', { detail: bridge.getDiagnostics() }));
+    return;
+  }
 
   if (!supportsWebGL()) {
     bridge.__markFallback('no-webgl');

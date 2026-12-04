@@ -81,11 +81,37 @@
     <!-- Escena WebGL interactiva (Galaxia 3D, Luna con cráteres, nebulosa, estrellas y partículas) -->
     <canvas id="universe-canvas" class="universe-canvas"></canvas>
 
-    <!-- Velos CSS de respaldo (desactivados automáticamente cuando WebGL está activo) -->
+    <!-- Velos CSS de respaldo / modo compositor móvil ultrafluido -->
     <div class="galaxy-ribbon"></div>
     <div class="nebula-veil nebula-veil--purple"></div>
     <div class="nebula-veil nebula-veil--plum"></div>
     <div class="nebula-veil nebula-veil--rose"></div>
+
+    <!-- Estrellas y pétalos 100% compositor CSS para móviles (nunca se congelan al hacer scroll) -->
+    <div class="mobile-stars-layer" aria-hidden="true">
+      <span class="m-star m-star--1"></span>
+      <span class="m-star m-star--2"></span>
+      <span class="m-star m-star--3"></span>
+      <span class="m-star m-star--4"></span>
+      <span class="m-star m-star--5"></span>
+      <span class="m-star m-star--6"></span>
+      <span class="m-star m-star--7"></span>
+      <span class="m-star m-star--8"></span>
+      <span class="m-star m-star--9"></span>
+      <span class="m-star m-star--10"></span>
+      <span class="m-star m-star--11"></span>
+      <span class="m-star m-star--12"></span>
+    </div>
+    <div class="mobile-petals-layer" aria-hidden="true">
+      <span class="m-petal m-petal--1"></span>
+      <span class="m-petal m-petal--2"></span>
+      <span class="m-petal m-petal--3"></span>
+      <span class="m-petal m-petal--4"></span>
+      <span class="m-petal m-petal--5"></span>
+      <span class="m-petal m-petal--6"></span>
+      <span class="m-petal m-petal--7"></span>
+      <span class="m-petal m-petal--8"></span>
+    </div>
 
     <!-- Capa oscura translúcida calibrada para preservar profundidad y legibilidad tipográfica -->
     <div class="cosmos-scrim"></div>

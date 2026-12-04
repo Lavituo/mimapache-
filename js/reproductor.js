@@ -59,6 +59,7 @@
     duplicateEventsSuppressed: 0,
     lastSection: 'hero',
     volume: 70,
+    cachedDuration: DEFAULT_DURATION_SEC,
     isMuted: false,
     progressTimer: null,
     heartTimer: null,
@@ -137,10 +138,17 @@
     if (audioEl && Number.isFinite(audioEl.duration) && audioEl.duration > 0) {
       return audioEl.duration;
     }
+    if (state.cachedDuration && state.cachedDuration !== DEFAULT_DURATION_SEC) {
+      return state.cachedDuration;
+    }
     if (!state.player || !state.isReady || typeof state.player.getDuration !== 'function') return DEFAULT_DURATION_SEC;
     try {
       const value = state.player.getDuration();
-      return Number.isFinite(value) && value > 0 ? value : DEFAULT_DURATION_SEC;
+      if (Number.isFinite(value) && value > 0) {
+        state.cachedDuration = value;
+        return value;
+      }
+      return DEFAULT_DURATION_SEC;
     } catch {
       return DEFAULT_DURATION_SEC;
     }
@@ -385,13 +393,13 @@
     heart.addEventListener('animationend', () => heart.remove(), { once: true });
   };
 
-  const isCompactMobile = () => window.innerWidth < 768;
+  const isCompactMobile = () => window.innerWidth < 900;
 
   const startActiveLoops = () => {
     stopActiveLoops();
     const compact = isCompactMobile();
-    state.progressTimer = window.setInterval(updateProgressUI, compact ? 750 : 450);
-    // En móviles evitar crear corazones DOM periódicamente para mantener el hilo principal libre para el audio
+    // En móvil refrescar la barra de progreso 1 vez/segundo para cero interferencia con el decodificador de audio
+    state.progressTimer = window.setInterval(updateProgressUI, compact ? 1000 : 450);
     if (!compact) {
       emitPlayerHeart();
       state.heartTimer = window.setInterval(emitPlayerHeart, 1150);
@@ -413,8 +421,7 @@
     if (!state.player || !state.isReady || state.isScrubbing) return;
     try {
       const current = state.player.getCurrentTime();
-      const duration = state.player.getDuration();
-      const safeDur = Number.isFinite(duration) && duration > 0 ? duration : DEFAULT_DURATION_SEC;
+      const safeDur = getDuration();
 
       if (state.seekGuardTarget !== null) {
         const caughtUp = Math.abs(current - state.seekGuardTarget) <= 2.2;

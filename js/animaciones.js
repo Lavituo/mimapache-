@@ -83,7 +83,11 @@
   };
 
   const randomRange = (min, max) => min + Math.random() * (max - min);
-  const isCompactDevice = () => window.innerWidth < 768;
+  const isCompactDevice = () => window.innerWidth < 900;
+  const isMobileCompositorMode = () => {
+    const isCoarse = Boolean(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+    return window.innerWidth < 900 || (isCoarse && window.innerWidth < 1024);
+  };
   const isDesktopWide = () => window.innerWidth >= 1040;
   const isWebGLUniverseActive = () =>
     Boolean(window.UniverseController && window.UniverseController.isWebGLActive()) ||
@@ -906,6 +910,58 @@
   const initSky = () => {
     if (state.skyInitialized) return;
     state.skyInitialized = true;
+
+    const mobileMode = isMobileCompositorMode();
+    if (mobileMode && document.body) {
+      document.body.classList.add('is-mobile-compositor');
+    }
+
+    const progressBar = document.getElementById('scroll-progress-bar');
+    let cachedMaxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const refreshScrollBounds = () => {
+      cachedMaxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    };
+    state.refreshScrollBounds = refreshScrollBounds;
+
+    // En modo móvil compositor: CERO bucle Canvas2D / WebGL en JS para audio 100% continuo y scroll fluido
+    if (mobileMode) {
+      let resizeTimer = null;
+      window.addEventListener('resize', () => {
+        window.clearTimeout(resizeTimer);
+        resizeTimer = window.setTimeout(refreshScrollBounds, 200);
+      });
+
+      if (progressBar && !prefersReducedMotion()) {
+        let ticking = false;
+        window.addEventListener(
+          'scroll',
+          () => {
+            if (ticking) return;
+            ticking = true;
+            window.requestAnimationFrame(() => {
+              const ratio = Math.min(1, Math.max(0, window.scrollY / cachedMaxScroll));
+              progressBar.style.transform = `scaleX(${ratio.toFixed(3)})`;
+              ticking = false;
+            });
+          },
+          { passive: true }
+        );
+      }
+
+      window.addEventListener(
+        'pagehide',
+        () => {
+          stopFloatingPhrases();
+          stopFinaleHearts();
+          clearStarShowerTimers();
+          state.introHideTimers.forEach((id) => window.clearTimeout(id));
+          state.introHideTimers = [];
+        },
+        { once: true }
+      );
+      return;
+    }
+
     initSpaceMediaBackdrop();
     state.canvas = document.getElementById('sky-canvas');
     if (!state.canvas) return;
@@ -917,7 +973,10 @@
     let resizeTimer = null;
     window.addEventListener('resize', () => {
       window.clearTimeout(resizeTimer);
-      resizeTimer = window.setTimeout(resizeCanvas, 150);
+      resizeTimer = window.setTimeout(() => {
+        resizeCanvas();
+        refreshScrollBounds();
+      }, 150);
     });
 
     document.addEventListener('visibilitychange', () => {
@@ -966,11 +1025,10 @@
     const farRidge = document.querySelector('.mountain-layer--far');
     const midRidge = document.querySelector('.mountain-layer--mid');
     const nearRidge = document.querySelector('.mountain-layer--near');
-    const progressBar = document.getElementById('scroll-progress-bar');
 
     // Sembrar pétalos iniciales para atmósfera inmediata
     if (!prefersReducedMotion()) {
-      for (let i = 0; i < (isCompactDevice() ? 4 : 9); i += 1) {
+      for (let i = 0; i < 9; i += 1) {
         spawnRosePetal(false);
       }
     }
@@ -991,8 +1049,7 @@
             if (midRidge) midRidge.style.transform = `translate3d(0, ${capped * 0.08}px, 0)`;
             if (nearRidge) nearRidge.style.transform = `translate3d(0, ${capped * 0.03}px, 0)`;
             if (progressBar) {
-              const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-              const ratio = Math.min(1, Math.max(0, sy / maxScroll));
+              const ratio = Math.min(1, Math.max(0, sy / cachedMaxScroll));
               progressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
             }
             ticking = false;
@@ -1140,6 +1197,9 @@
     }
 
     initScrollReveal();
+    if (typeof state.refreshScrollBounds === 'function') {
+      window.setTimeout(state.refreshScrollBounds, 120);
+    }
 
     if (typeof onMidpointReveal === 'function') {
       onMidpointReveal();
@@ -1196,7 +1256,8 @@
       }
     }
 
-    if (prefersReducedMotion() || typeof window.gsap === 'undefined' || typeof window.ScrollTrigger === 'undefined') {
+    // En móviles usar modo ultra-fluido sin GSAP ScrollTrigger pesado que congele el scroll táctil
+    if (isMobileCompositorMode() || prefersReducedMotion() || typeof window.gsap === 'undefined' || typeof window.ScrollTrigger === 'undefined') {
       return;
     }
 

@@ -24,6 +24,7 @@
   const state = {
     initialized: false,
     rafId: null,
+    pollTimerId: null,
     lastEvalMs: 0,
     isPlaying: false,
     playbackState: 'IDLE',
@@ -47,6 +48,10 @@
     if (state.rafId !== null) {
       window.cancelAnimationFrame(state.rafId);
       state.rafId = null;
+    }
+    if (state.pollTimerId !== null) {
+      window.clearInterval(state.pollTimerId);
+      state.pollTimerId = null;
     }
   };
 
@@ -142,6 +147,29 @@
     stopSyncLoop();
     const initialTime = readCurrentAudioTime();
     syncToTime(initialTime, { isPaused: false });
+
+    // En YouTube móvil usar setInterval liviano (200 ms) sin rAF continuo para liberar 100% el compositor móvil
+    const isMobileYouTube = !state.audioElement && (window.innerWidth < 900 || document.body.classList.contains('is-mobile-compositor'));
+    if (isMobileYouTube) {
+      state.pollTimerId = window.setInterval(() => {
+        if (!state.isPlaying || document.hidden) return;
+        const currentTime = readCurrentAudioTime();
+        if (typeof currentTime === 'number' && Number.isFinite(currentTime)) {
+          if (state.seekGuardTarget !== null) {
+            const caughtUp = Math.abs(currentTime - state.seekGuardTarget) <= 1.8;
+            if (caughtUp || performance.now() >= state.seekGuardUntil) {
+              state.seekGuardTarget = null;
+              state.seekGuardUntil = 0;
+            } else {
+              return;
+            }
+          }
+          syncToTime(currentTime, { isPaused: false });
+        }
+      }, 200);
+      return;
+    }
+
     state.rafId = window.requestAnimationFrame(evaluateFrame);
   };
 
