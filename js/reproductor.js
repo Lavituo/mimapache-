@@ -385,11 +385,17 @@
     heart.addEventListener('animationend', () => heart.remove(), { once: true });
   };
 
+  const isCompactMobile = () => window.innerWidth < 768;
+
   const startActiveLoops = () => {
     stopActiveLoops();
-    state.progressTimer = window.setInterval(updateProgressUI, 450);
-    emitPlayerHeart();
-    state.heartTimer = window.setInterval(emitPlayerHeart, 1150);
+    const compact = isCompactMobile();
+    state.progressTimer = window.setInterval(updateProgressUI, compact ? 750 : 450);
+    // En móviles evitar crear corazones DOM periódicamente para mantener el hilo principal libre para el audio
+    if (!compact) {
+      emitPlayerHeart();
+      state.heartTimer = window.setInterval(emitPlayerHeart, 1150);
+    }
   };
 
   const stopActiveLoops = () => {
@@ -514,6 +520,9 @@
     logEvent('PLAYER_READY', { origin: window.location.origin, pendingPlay: state.pendingPlay });
 
     try {
+      if (isCompactMobile() && typeof state.player.setPlaybackQuality === 'function') {
+        state.player.setPlaybackQuality('small');
+      }
       state.player.setVolume(state.volume);
       if (state.isMuted) {
         state.player.mute();

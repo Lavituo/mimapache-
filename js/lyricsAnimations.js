@@ -106,7 +106,7 @@
 
   const spawnAmbientParticle = (layer, choreography = 'warm-dawn', isFinale = false) => {
     if (!layer || prefersReducedMotion() || document.hidden) return;
-    const cap = isCompactViewport() ? (isFinale ? 9 : 6) : (isFinale ? 18 : 12);
+    const cap = isCompactViewport() ? (isFinale ? 5 : 3) : (isFinale ? 18 : 12);
     if (layer.childElementCount >= cap) return;
 
     const kind = pickParticleKind(choreography, isFinale);
@@ -176,7 +176,9 @@
     if (!stageEl) return;
 
     const isReprise = variant === 'reprise';
-    const usesWordReveal = choreography === 'warm-dawn' || choreography === 'intimate-hush';
+    const compact = isCompactViewport();
+    // En móviles usar entrada liviana solo con opacity/transform (sin blur ni spans por palabra) para que el audio no se trabe
+    const usesWordReveal = !compact && (choreography === 'warm-dawn' || choreography === 'intimate-hush');
     const wordSpans = renderLyricWords(textEl, formattedText, usesWordReveal);
 
     stageEl.hidden = false;
@@ -190,6 +192,26 @@
         el.style.transform = 'none';
         el.style.filter = 'none';
       });
+      return;
+    }
+
+    if (compact) {
+      window.gsap.set([ornamentEl, textEl, ruleEl, dedicationEl].filter(Boolean), {
+        clearProps: 'filter,clipPath,letterSpacing,transform,opacity',
+      });
+      const tlMobile = window.gsap.timeline({ defaults: { ease: 'power2.out' } });
+      tlMobile.fromTo(stageEl, { opacity: 0 }, { opacity: 1, duration: 0.34 });
+      if (textEl) {
+        tlMobile.fromTo(textEl, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.38 }, '-=0.2');
+      }
+      if (ruleEl) {
+        tlMobile.fromTo(ruleEl, { opacity: 0, scaleX: 0.25 }, { opacity: 1, scaleX: 1, duration: 0.32 }, '-=0.22');
+      }
+      if (dedicationEl) {
+        tlMobile.fromTo(dedicationEl, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.36 }, '-=0.22');
+      }
+      state.activeTweens.push(tlMobile);
+      startParticles(particleLayer, { choreography, isFinale: false });
       return;
     }
 

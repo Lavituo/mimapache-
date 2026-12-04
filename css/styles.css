@@ -4565,11 +4565,11 @@ body.is-counter-focused .counter-section::before {
   height: 200px;
   bottom: 0;
   left: 0;
-  opacity: 0.01;
+  opacity: 0.02;
   pointer-events: none;
   z-index: 0;
   overflow: hidden;
-  contain: strict;
+  transform: translateZ(0);
 }
 
 /* ==========================================================================
@@ -5819,6 +5819,48 @@ body {
   .counter-dynamic-box {
     border-radius: 20px;
     padding: 0.95rem 1.15rem;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: rgba(34, 14, 46, 0.78);
+  }
+
+  /* Optimización GPU móvil: evitar backdrop-filter y blur pesados que traban el scroll y el audio */
+  .lyrics-experience,
+  .lyrics-experience.is-finale {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: radial-gradient(
+      ellipse 78% 60% at 50% 50%,
+      rgba(20, 8, 30, 0.86) 0%,
+      rgba(28, 11, 38, 0.56) 62%,
+      rgba(16, 7, 24, 0.24) 100%
+    );
+  }
+
+  .counter-section::before {
+    filter: none;
+    opacity: 0.72;
+  }
+
+  .site-header.is-scrolled,
+  .music-dock__bar,
+  .music-dock__tray,
+  .sky-inscription,
+  .milestone-node,
+  .counter-anniversary,
+  .memory-index-badge,
+  .btn-couture,
+  .music-autoplay-hint {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .cosmos-scrim,
+  .counter-section::before,
+  .universe-quote-aura,
+  .love-envelope-hit,
+  .finale-portrait__frame {
+    animation: none;
   }
 
   .finale-portrait__frame {

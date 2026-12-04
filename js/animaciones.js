@@ -266,7 +266,7 @@
 
   /* Pétalos de rosa sedosos con caída orgánica 3D */
   const spawnRosePetal = (fromTop = true) => {
-    const cap = isCompactDevice() ? 8 : 16;
+    const cap = isCompactDevice() ? 5 : 16;
     if (state.petals.length >= cap) return;
 
     const palette = ['#FFB6D5', '#FF7DB4', '#FFD6E8', '#D8B4FE', '#F6D3C4'];
@@ -323,7 +323,8 @@
     if (!state.canvas) return;
     state.width = window.innerWidth;
     state.height = window.innerHeight;
-    state.dpr = Math.min(window.devicePixelRatio || 1, 2);
+    // En móviles capear DPR a 1 reduce 4x el fill-rate de Canvas2D liberando GPU para el audio
+    state.dpr = isCompactDevice() ? 1 : Math.min(window.devicePixelRatio || 1, 2);
 
     state.canvas.width = Math.floor(state.width * state.dpr);
     state.canvas.height = Math.floor(state.height * state.dpr);
@@ -360,6 +361,12 @@
     if (prefersReducedMotion()) {
       drawStaticSky();
       state.rafId = null;
+      return;
+    }
+
+    // En móviles correr Canvas2D a ~30fps ahorra 50% de CPU/GPU sin perder fluidez visual
+    if (isCompactDevice() && state.lastTime && timestamp - state.lastTime < 32) {
+      state.rafId = window.requestAnimationFrame(tickSky);
       return;
     }
 

@@ -24,6 +24,7 @@
   const state = {
     initialized: false,
     rafId: null,
+    lastEvalMs: 0,
     isPlaying: false,
     playbackState: 'IDLE',
     lastEvaluatedTime: 0,
@@ -101,11 +102,19 @@
     return match;
   };
 
-  const evaluateFrame = () => {
+  const evaluateFrame = (nowMs = performance.now()) => {
     if (!state.isPlaying || (state.audioElement && state.audioElement.paused)) {
       state.rafId = null;
       return;
     }
+
+    // En modo YouTube móvil, limitar el sondeo del iframe a ~120 ms (8 fps) para liberar CPU al audio
+    const isMobileYouTube = !state.audioElement && window.innerWidth < 768;
+    if (isMobileYouTube && state.lastEvalMs && nowMs - state.lastEvalMs < 120) {
+      state.rafId = window.requestAnimationFrame(evaluateFrame);
+      return;
+    }
+    state.lastEvalMs = nowMs;
 
     const currentTime = readCurrentAudioTime();
 

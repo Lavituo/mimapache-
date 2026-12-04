@@ -60,15 +60,16 @@ const QUALITY_PROFILES = Object.freeze({
   }),
   low: Object.freeze({
     tier: 'low',
-    maxDpr: 1.1,
+    maxDpr: 0.85,
+    targetFps: 30,
     nebulaOctaves: 2,
-    galaxyStars: 1200,
-    starCount: 760,
-    dustCount: 95,
+    galaxyStars: 750,
+    starCount: 480,
+    dustCount: 45,
     moonSegments: 36,
     moonHighDetail: false,
-    shootingPool: 5,
-    wavePool: 2,
+    shootingPool: 3,
+    wavePool: 1,
     antialias: false,
   }),
 });
@@ -1126,9 +1127,16 @@ export class UniverseScene {
 
   start() {
     if (this.rafId !== null || this.destroyed || this.reducedMotion || this.contextLost) return;
+    const minFrameMs = this.profile.targetFps ? 1000 / this.profile.targetFps : 0;
+
     const tick = (nowMs) => {
       if (this.destroyed || this.reducedMotion || this.contextLost) {
         this.rafId = null;
+        return;
+      }
+
+      if (minFrameMs > 0 && this.lastFrameMs && nowMs - this.lastFrameMs < minFrameMs - 1) {
+        this.rafId = window.requestAnimationFrame(tick);
         return;
       }
 
