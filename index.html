@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="es-PY">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#08091D">
+  <meta name="description" content="Nuestra Historia — Un universo creado para dos, dedicado a mi Mapache Malvado desde el 25 de diciembre de 2021.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%2308091D'/%3E%3Cpath d='M32 50C30 48.2 14 36.4 14 23.6C14 16.8 19.4 12 25.4 12C29 12 31.1 13.8 32 16.2C32.9 13.8 35 12 38.6 12C44.6 12 50 16.8 50 23.6C50 36.4 34 48.2 32 50Z' fill='%23D77AA9' stroke='%23E8CE9B' stroke-width='2'/%3E%3C/svg%3E">
+  <title>Nuestra Historia — Un Universo Creado Para Dos</title>
+
+  <!-- Google Fonts: Cormorant Garamond (Editorial) + Manrope (UI) + Dancing Script & Caveat (Carta Manuscrita) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Dancing+Script:wght@500;600;700&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Stylesheet Cinematográfico -->
+  <link rel="stylesheet" href="css/styles.css">
+
+  <!-- Three.js (WebGL Universo 3D — precarga no bloqueante + importmap) -->
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"
+      }
+    }
+  </script>
+
+  <!-- GSAP + ScrollTrigger -->
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+
+  <!-- Lucide Icons -->
+  <script defer src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+
+  <!-- Motor del Universo Visual 3D (Fachada síncrona + Módulo WebGL Three.js) -->
+  <script defer src="js/universe/universeBridge.js"></script>
+  <script type="module" src="js/universe/universeController.js"></script>
+
+  <!-- Módulos del Proyecto (Arquitectura preservada + experiencia sincronizada de letra) -->
+  <script defer src="js/counter/loveCounterData.js"></script>
+  <script defer src="js/counter/loveCounterEngine.js"></script>
+  <script defer src="js/counter/loveCounterExperience.js"></script>
+  <script defer src="js/contador.js"></script>
+  <script defer src="js/animaciones.js"></script>
+  <script defer src="js/reproductor.js"></script>
+  <script defer src="js/lyricsData.js"></script>
+  <script defer src="js/lyricsAnimations.js"></script>
+  <script defer src="js/lyricsExperience.js"></script>
+  <script defer src="js/lyricsSync.js"></script>
+  <script defer src="js/letter/loveLetterData.js"></script>
+  <script defer src="js/letter/typingEffect.js"></script>
+  <script defer src="js/letter/envelopeAnimation.js"></script>
+  <script defer src="js/letter/letterContent.js"></script>
+  <script defer src="js/letter/loveLetterExperience.js"></script>
+  <script defer src="js/gallery/memoryData.js"></script>
+  <script defer src="js/gallery/memoryViewer.js"></script>
+  <script defer src="js/gallery/memoryAlbum.js"></script>
+  <script defer src="js/gallery/memoryGallery.js"></script>
+  <script defer src="js/main.js"></script>
+</head>
+<body class="is-pre-entry">
+  <a href="#historia" class="skip-link">Ir a nuestra historia</a>
+
+  <!-- =======================================================================
+       UNIVERSO NOCTURNO PERSISTENTE (MOTOR WEBGL 3D + RESPALDO PROGRESIVO 2D)
+       ======================================================================= -->
+  <div class="cosmos-backdrop" aria-hidden="true">
+    <!-- Respaldo progresivo para entornos sin WebGL -->
+    <div class="cosmos-media" id="cosmos-media">
+      <img
+        src="assets/images/space-poster.jpg"
+        alt=""
+        class="cosmos-poster"
+        id="space-bg-poster"
+        decoding="async"
+      >
+    </div>
+
+    <!-- Escena WebGL interactiva (Galaxia 3D, Luna con cráteres, nebulosa, estrellas y partículas) -->
+    <canvas id="universe-canvas" class="universe-canvas"></canvas>
+
+    <!-- Velos CSS de respaldo (desactivados automáticamente cuando WebGL está activo) -->
+    <div class="galaxy-ribbon"></div>
+    <div class="nebula-veil nebula-veil--purple"></div>
+    <div class="nebula-veil nebula-veil--plum"></div>
+    <div class="nebula-veil nebula-veil--rose"></div>
+
+    <!-- Capa oscura translúcida calibrada para preservar profundidad y legibilidad tipográfica -->
+    <div class="cosmos-scrim"></div>
+
+    <!-- Capa 2D interactiva ligera (destellos de toque, corazones y respaldo 2D si no hay WebGL) -->
+    <canvas id="sky-canvas" class="sky-canvas"></canvas>
+  </div>
+
+  <!-- Capa de mensajes románticos flotantes sincronizados con la música -->
+  <div id="floating-phrases-layer" class="floating-phrases-layer" aria-hidden="true"></div>
+
+  <!-- Componente visual LyricsExperience: fragmentos autorizados sincronizados con «Amor» -->
+  <section
+    id="lyrics-experience"
+    class="lyrics-experience"
+    role="region"
+    aria-label="Fragmentos románticos sincronizados con nuestra canción"
+    aria-live="polite"
+    aria-atomic="true"
+    hidden
+  >
+    <div class="lyrics-experience__aura" aria-hidden="true"></div>
+    <div id="lyrics-particles" class="lyrics-particles" aria-hidden="true"></div>
+
+    <div class="lyrics-experience__content">
+      <!-- Ornamento estelar dorado visible exclusivamente en las repeticiones (01:48) -->
+      <div id="lyrics-reprise-ornament" class="lyrics-reprise-ornament" hidden aria-hidden="true">
+        <span class="reprise-ray"></span>
+        <span class="reprise-star">✦</span>
+        <span class="reprise-ray"></span>
+      </div>
+
+      <!-- Emblema estelar visible exclusivamente en el cierre final de la canción -->
+      <div id="lyrics-finale-crest" class="lyrics-finale-crest" hidden aria-hidden="true">
+        <span class="lyrics-finale-crest__halo"></span>
+        <svg viewBox="0 0 64 60" width="52" height="50" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="lyricsFinaleHeart" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#E8CE9B" />
+              <stop offset="52%" stop-color="#D77AA9" />
+              <stop offset="100%" stop-color="#FFF8F2" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M32 54 C30 52, 6 36, 6 19 C6 10, 13 4, 21 4 C26 4, 30 7, 32 11 C34 7, 38 4, 43 4 C51 4, 58 10, 58 19 C58 36, 34 52, 32 54 Z"
+            fill="rgba(215, 122, 169, 0.24)"
+            stroke="url(#lyricsFinaleHeart)"
+            stroke-width="1.6"
+          />
+        </svg>
+      </div>
+
+      <p id="lyrics-main-text" class="lyrics-main-text"></p>
+      <span id="lyrics-divider" class="lyrics-divider" aria-hidden="true"></span>
+      <p id="lyrics-dedication-text" class="lyrics-dedication-text"></p>
+
+      <div id="lyrics-finale-actions" class="lyrics-finale-actions" hidden>
+        <button type="button" id="btn-lyrics-replay" class="btn-couture btn-couture--subtle">
+          <span class="btn-couture__shimmer" aria-hidden="true"></span>
+          <i data-lucide="rotate-ccw" class="btn-couture__icon" aria-hidden="true"></i>
+          <span class="btn-couture__label">Volver a escuchar nuestra canción</span>
+        </button>
+        <button type="button" id="btn-lyrics-dismiss" class="btn-whisper">
+          <span>Seguir recorriendo la página</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Introducción cinematográfica al reproducir la canción por primera vez -->
+  <div id="musical-intro" class="musical-intro" role="status" aria-live="polite" hidden>
+    <div class="musical-intro__veil">
+      <div class="musical-intro__heart-wrap" aria-hidden="true">
+        <span class="musical-intro__halo"></span>
+        <svg class="musical-intro__heart" viewBox="0 0 64 60" width="46" height="44" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="introHeartStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#E8CE9B" />
+              <stop offset="52%" stop-color="#D77AA9" />
+              <stop offset="100%" stop-color="#FFF8F2" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M32 54 C30 52, 6 36, 6 19 C6 10, 13 4, 21 4 C26 4, 30 7, 32 11 C34 7, 38 4, 43 4 C51 4, 58 10, 58 19 C58 36, 34 52, 32 54 Z"
+            fill="rgba(215, 122, 169, 0.22)"
+            stroke="url(#introHeartStroke)"
+            stroke-width="1.6"
+          />
+        </svg>
+      </div>
+      <p class="musical-intro__text">Esta canción me recuerda a vos, mi Mapache Malvado. ❤️</p>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       NAVEGACIÓN MINIMALISTA INTEGRADA EN EL PAISAJE
+       ======================================================================= -->
+  <header id="site-header" class="site-header" aria-label="Navegación principal" aria-hidden="true">
+    <div class="scroll-progress-track" aria-hidden="true">
+      <span id="scroll-progress-bar" class="scroll-progress-bar"></span>
+    </div>
+    <div class="header-inner">
+      <a href="#hero" class="brand-mark" aria-label="Nuestra Historia, volver al paisaje inicial">
+        <span class="brand-mark__star" aria-hidden="true">✦</span>
+        <span class="brand-mark__text">Nuestra Historia</span>
+      </a>
+
+      <nav class="chapter-nav" id="chapter-nav" aria-label="Capítulos de nuestra historia">
+        <ul class="chapter-list">
+          <li><a href="#historia" class="chapter-link is-active">Historia</a></li>
+          <li><a href="#contador" class="chapter-link">Tiempo</a></li>
+          <li><a href="#galeria" class="chapter-link">Recuerdos</a></li>
+          <li><a href="#frases" class="chapter-link">Razones</a></li>
+          <li><a href="#carta" class="chapter-link">Carta</a></li>
+          <li><a href="#promesa" class="chapter-link">Promesa</a></li>
+          <li><a href="#cierre" class="chapter-link">Infinito</a></li>
+        </ul>
+      </nav>
+
+      <button type="button" id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Abrir menú de capítulos">
+        <span class="nav-toggle__line"></span>
+        <span class="nav-toggle__line"></span>
+      </button>
+    </div>
+
+    <!-- Menú Móvil Etéreo -->
+    <div id="mobile-drawer" class="mobile-drawer" hidden>
+      <ul class="mobile-chapter-list">
+        <li><a href="#historia" class="mobile-chapter-link">Historia</a></li>
+        <li><a href="#contador" class="mobile-chapter-link">Nuestro tiempo</a></li>
+        <li><a href="#galeria" class="mobile-chapter-link">Recuerdos</a></li>
+        <li><a href="#frases" class="mobile-chapter-link">Razones</a></li>
+        <li><a href="#carta" class="mobile-chapter-link">Carta</a></li>
+        <li><a href="#promesa" class="mobile-chapter-link">Promesa</a></li>
+        <li><a href="#cierre" class="mobile-chapter-link">Infinito</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- =======================================================================
+       1. HERO PRINCIPAL INMERSIVO (GALAXIA ROSA-ORQUÍDEA + CIELO PROFUNDO)
+       ======================================================================= -->
+  <section id="hero" class="hero-cinema" aria-label="Portada de Nuestra Historia">
+    <!-- Contenido Poético Central del Hero -->
+    <div class="hero-content">
+      <div class="hero-ornament" aria-hidden="true">
+        <span class="ornament-rule"></span>
+        <svg viewBox="0 0 28 28" width="18" height="18" fill="none">
+          <path d="M14 1L16.4 11.6L27 14L16.4 16.4L14 27L11.6 16.4L1 14L11.6 11.6L14 1Z" fill="#E8CE9B" />
+        </svg>
+        <span class="ornament-rule"></span>
+      </div>
+
+      <h1 class="hero-title">
+        En un universo lleno de estrellas, mi destino favorito siempre serás vos
+      </h1>
+
+      <p class="hero-dedication">
+        Para mi Mapache Malvado ❤️
+      </p>
+
+      <div class="hero-actions">
+        <button type="button" id="btn-descubrir" class="btn-couture">
+          <span class="btn-couture__shimmer" aria-hidden="true"></span>
+          <span class="btn-couture__label">DESCUBRIR NUESTRA HISTORIA</span>
+          <i data-lucide="sparkles" class="btn-couture__icon" aria-hidden="true"></i>
+        </button>
+
+        <p class="hero-whisper">
+          <i data-lucide="music-2" aria-hidden="true"></i>
+          <span>Con nuestra canción esperando este instante</span>
+        </p>
+      </div>
+    </div>
+
+    <!-- Paisaje Nocturno: Siluetas de Montañas en 3 Capas de Profundidad -->
+    <div class="hero-landscape" aria-hidden="true">
+      <div class="horizon-mist"></div>
+      <svg class="mountain-layer mountain-layer--far" viewBox="0 0 1440 320" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="farRidgeGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+            <stop offset="0%" stop-color="#351638" stop-opacity="0.72" />
+            <stop offset="65%" stop-color="#1A1030" stop-opacity="0.92" />
+            <stop offset="100%" stop-color="#08091D" />
+          </linearGradient>
+        </defs>
+        <path
+          d="M0 240 L110 175 L235 208 L395 128 L545 190 L710 108 L865 162 L1045 86 L1220 144 L1350 98 L1440 132 L1440 320 L0 320 Z"
+          fill="url(#farRidgeGrad)"
+        />
+      </svg>
+
+      <svg class="mountain-layer mountain-layer--mid" viewBox="0 0 1440 280" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="midRidgeGrad" x1="65%" y1="0%" x2="40%" y2="100%">
+            <stop offset="0%" stop-color="#26133B" stop-opacity="0.9" />
+            <stop offset="55%" stop-color="#120D28" stop-opacity="0.98" />
+            <stop offset="100%" stop-color="#08091D" />
+          </linearGradient>
+          <linearGradient id="moonRimLight" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="rgba(232, 206, 155, 0.04)" />
+            <stop offset="62%" stop-color="rgba(215, 122, 169, 0.22)" />
+            <stop offset="86%" stop-color="rgba(232, 206, 155, 0.45)" />
+            <stop offset="100%" stop-color="rgba(232, 206, 155, 0.14)" />
+          </linearGradient>
+        </defs>
+        <path
+          d="M0 228 L145 148 L290 192 L470 118 L645 178 L830 112 L990 158 L1165 78 L1315 138 L1440 108 L1440 280 L0 280 Z"
+          fill="url(#midRidgeGrad)"
+        />
+        <path
+          d="M0 228 L145 148 L290 192 L470 118 L645 178 L830 112 L990 158 L1165 78 L1315 138 L1440 108"
+          fill="none"
+          stroke="url(#moonRimLight)"
+          stroke-width="1.35"
+        />
+      </svg>
+
+      <svg class="mountain-layer mountain-layer--near" viewBox="0 0 1440 210" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path
+          d="M0 156 L180 94 L350 146 L565 104 L760 152 L960 98 L1175 134 L1335 84 L1440 118 L1440 210 L0 210 Z"
+          fill="#08091D"
+        />
+      </svg>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       RECORRIDO EDITORIAL CINEMATOGRÁFICO
+       ======================================================================= -->
+  <main id="experiencia-principal" class="main-experience" aria-hidden="true">
+
+    <!-- =====================================================================
+         2. HISTORIA DE AMOR (COMPOSICIÓN EDITORIAL ASIMÉTRICA SIN TARJETA)
+         ===================================================================== -->
+    <section id="historia" class="story-section section-chapter" aria-labelledby="story-heading">
+      <div class="container">
+        <div class="story-editorial">
+          <div class="story-lead reveal-block">
+            <h2 id="story-heading" class="editorial-heading story-heading">
+              El comienzo de algo <em>maravilloso</em>
+            </h2>
+            <div class="story-date-mark">
+              <span class="story-date-mark__line" aria-hidden="true"></span>
+              <time datetime="2021-12-25">25 · XII · 2021</time>
+            </div>
+          </div>
+
+          <div class="story-prose reveal-block">
+            <p class="story-paragraph">
+              Hay fechas que se quedan grabadas para siempre en el corazón. Para mí, el 25 de diciembre de 2021 es una de ellas. Ese día comenzó una historia que se convirtió en una de las partes más bonitas de mi vida.
+            </p>
+            <p class="story-paragraph story-paragraph--echo">
+              Desde entonces, cada momento compartido, cada sonrisa y cada recuerdo tienen un significado especial. Gracias por formar parte de mi vida, mi Mapache Malvado.
+            </p>
+
+            <a href="#contador" class="editorial-scroll-cue" aria-label="Continuar hacia el contador de nuestro amor">
+              <span>Seguir recorriendo nuestro cielo</span>
+              <i data-lucide="arrow-down" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         3. NUESTRO RELOJ DE AMOR (LoveCounterExperience — FASE 5)
+         ===================================================================== -->
+    <section id="contador" class="counter-section section-chapter" aria-labelledby="counter-heading">
+      <div class="container">
+        <div class="chapter-header reveal-block">
+          <h2 id="counter-heading" class="editorial-heading">
+            Nuestro tiempo <em>juntos</em>
+          </h2>
+          <p class="chapter-subtitle">
+            Desde aquel 25 de diciembre de 2021, seguimos escribiendo nuestra historia
+          </p>
+        </div>
+
+        <div
+          class="celestial-chronometer reveal-block"
+          role="timer"
+          aria-live="off"
+          aria-label="Tiempo calendario exacto transcurrido desde el 25 de diciembre de 2021 a las 00:00:00 en America/Asuncion"
+        >
+          <div class="chrono-unit counter-dial" data-unit="years">
+            <span class="chrono-value" id="counter-years">0</span>
+            <span class="chrono-label">Años</span>
+          </div>
+
+          <span class="chrono-star" aria-hidden="true">✦</span>
+
+          <div class="chrono-unit counter-dial" data-unit="months">
+            <span class="chrono-value" id="counter-months">0</span>
+            <span class="chrono-label">Meses</span>
+          </div>
+
+          <span class="chrono-star" aria-hidden="true">✦</span>
+
+          <div class="chrono-unit counter-dial" data-unit="days">
+            <span class="chrono-value" id="counter-days">0</span>
+            <span class="chrono-label">Días</span>
+          </div>
+
+          <span class="chrono-star chrono-star--split" aria-hidden="true">✦</span>
+
+          <div class="chrono-unit counter-dial" data-unit="hours">
+            <span class="chrono-value" id="counter-hours">00</span>
+            <span class="chrono-label">Horas</span>
+          </div>
+
+          <span class="chrono-star" aria-hidden="true">✦</span>
+
+          <div class="chrono-unit counter-dial" data-unit="minutes">
+            <span class="chrono-value" id="counter-minutes">00</span>
+            <span class="chrono-label">Minutos</span>
+          </div>
+
+          <span class="chrono-star" aria-hidden="true">✦</span>
+
+          <div class="chrono-unit chrono-unit--seconds counter-dial" data-unit="seconds">
+            <span class="chrono-value" id="counter-seconds">00</span>
+            <span class="chrono-label">Segundos</span>
+          </div>
+        </div>
+
+        <p class="counter-footer-line reveal-block">
+          Cada segundo a tu lado es un recuerdo que quiero conservar
+        </p>
+
+        <p class="chrono-origin reveal-block">
+          <span id="counter-total-days">0 días juntos</span>
+          <span class="chrono-origin__sep" aria-hidden="true">·</span>
+          <span>25 de diciembre de 2021 · 00:00:00 · America/Asuncion</span>
+        </p>
+
+        <!-- Mensajes románticos dinámicos (uno a la vez, transición lenta y serena) -->
+        <div class="counter-dynamic-box reveal-block" aria-live="polite" aria-atomic="true">
+          <p id="counter-dynamic-message" class="counter-dynamic-message">
+            «Cada día con vos tiene algo especial»
+          </p>
+          <div id="counter-message-dots" class="counter-message-dots" aria-hidden="true"></div>
+        </div>
+
+        <!-- Bloque de Próximo Aniversario -->
+        <div class="counter-anniversary reveal-block" aria-label="Próximo aniversario">
+          <div class="counter-anniversary__eyebrow">
+            <span class="counter-anniversary__star" aria-hidden="true">✦</span>
+            <span id="anniversary-title">Próximo aniversario</span>
+          </div>
+          <div class="counter-anniversary__main">
+            <span id="anniversary-date" class="counter-anniversary__date">25 de diciembre</span>
+            <span class="counter-anniversary__divider" aria-hidden="true"></span>
+            <span id="anniversary-remaining" class="counter-anniversary__remaining">Calculando…</span>
+          </div>
+          <p id="anniversary-message" class="counter-anniversary__message">
+            Cada día que pasa nos acerca a otro capítulo hermoso de nuestra historia.
+          </p>
+        </div>
+
+        <!-- Hitos automáticos de nuestra relación -->
+        <div class="counter-milestones reveal-block" aria-labelledby="milestones-heading">
+          <div class="counter-milestones__header">
+            <h3 id="milestones-heading" class="counter-milestones__title">
+              Constelación de nuestros hitos
+            </h3>
+          </div>
+
+          <div
+            id="counter-milestone-celebration"
+            class="counter-celebration"
+            role="status"
+            aria-live="polite"
+            hidden
+          >
+            <span class="counter-celebration__star" aria-hidden="true">✦</span>
+            <span id="counter-celebration-text"></span>
+          </div>
+
+          <ul id="counter-milestones-list" class="counter-milestones-list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         4. GALERÍA CINEMATOGRÁFICA DE RECUERDOS (MemoryGallery — FASE 4)
+         ===================================================================== -->
+    <section id="galeria" class="gallery-section section-chapter" data-gallery-mode="gallery" aria-labelledby="gallery-heading">
+      <!-- Pequeñas partículas luminosas sutiles en segundo plano de la sección -->
+      <div id="memory-sparks-layer" class="memory-sparks-layer" aria-hidden="true"></div>
+
+      <div class="container">
+        <div class="gallery-top-bar reveal-block">
+          <div class="chapter-header chapter-header--left gallery-header-copy">
+            <p class="memory-milestone">
+              <span class="memory-milestone__star" aria-hidden="true">✦</span>
+              <span id="memory-milestone-note">Desde el 25 de diciembre de 2021, seguimos creando recuerdos</span>
+            </p>
+            <h2 id="gallery-heading" class="editorial-heading">
+              Pedacitos de <em>nuestra historia</em>
+            </h2>
+            <p class="chapter-subtitle">Tocá cualquier fotografía para contemplarla de cerca o recorrelas como un álbum</p>
+          </div>
+
+          <!-- Selector de vista: Galería cinematográfica / Álbum de recuerdos -->
+          <div class="gallery-mode-switch" role="group" aria-label="Modo de presentación de recuerdos">
+            <button
+              type="button"
+              id="btn-mode-gallery"
+              class="gallery-mode-btn is-active"
+              aria-pressed="true"
+            >
+              <i data-lucide="layout-grid" aria-hidden="true"></i>
+              <span>Galería</span>
+            </button>
+            <button
+              type="button"
+              id="btn-mode-album"
+              class="gallery-mode-btn"
+              aria-pressed="false"
+            >
+              <i data-lucide="book-open" aria-hidden="true"></i>
+              <span>Álbum</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- VISTA 1: GALERÍA CINEMATOGRÁFICA (renderizada desde js/gallery/memoryData.js) -->
+        <div id="memory-gallery-grid" class="cinema-gallery" aria-label="Colección de recuerdos fotográficos">
+          <!-- Recuerdos poblados dinámicamente por MemoryGallery -->
+        </div>
+
+        <!-- VISTA 2: ÁLBUM DE RECUERDOS (transición suave estilo página) -->
+        <div id="memory-album-view" class="memory-album" hidden aria-label="Álbum de recuerdos página por página">
+          <div id="memory-album-spread" class="memory-album__spread">
+            <span class="memory-album__spine" aria-hidden="true"></span>
+
+            <!-- Página izquierda: fotografía enmarcada conservando proporción original -->
+            <div class="memory-album__photo-page">
+              <button
+                type="button"
+                id="album-photo-trigger"
+                class="album-photo-frame"
+                aria-label="Ampliar fotografía actual del álbum"
+              >
+                <span class="album-photo-frame__glow" aria-hidden="true"></span>
+                <span class="album-photo-frame__mat">
+                  <img
+                    id="album-photo-img"
+                    src="assets/images/foto1.jpg"
+                    alt="Recuerdo en el álbum"
+                    class="album-photo-frame__img"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                  <span id="album-photo-missing" class="memory-missing" hidden>
+                    <span>Espacio reservado para este recuerdo</span>
+                  </span>
+                </span>
+              </button>
+            </div>
+
+            <!-- Página derecha: título, fecha opcional, dedicatoria y navegación -->
+            <div class="memory-album__story-page">
+              <div class="album-story__top">
+                <span id="album-page-label" class="album-page-label">Página 01 de 03</span>
+                <span id="album-memory-date" class="album-memory-date" hidden></span>
+              </div>
+
+              <h3 id="album-memory-title" class="album-memory-title">Un recuerdo especial</h3>
+              <span class="album-memory-rule" aria-hidden="true"></span>
+              <p id="album-memory-dedication" class="album-memory-dedication">
+                Un momento más de tantos que quiero seguir viviendo con vos. ❤️
+              </p>
+              <p id="album-memory-description" class="album-memory-description" hidden></p>
+
+              <button type="button" id="btn-album-enlarge" class="btn-whisper album-enlarge-btn">
+                <i data-lucide="maximize-2" aria-hidden="true"></i>
+                <span>Ver fotografía en grande</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="memory-album__controls">
+            <button type="button" id="btn-album-prev" class="album-nav-btn" aria-label="Página anterior del álbum">
+              <i data-lucide="chevron-left" aria-hidden="true"></i>
+              <span>Anterior</span>
+            </button>
+
+            <div id="album-page-dots" class="album-page-dots" role="navigation" aria-label="Páginas del álbum"></div>
+
+            <button type="button" id="btn-album-next" class="album-nav-btn" aria-label="Página siguiente del álbum">
+              <span>Siguiente</span>
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         5. RAZONES PARA AMARTE (MENSAJES ESCRITOS EN EL UNIVERSO, SIN TARJETAS)
+         ===================================================================== -->
+    <section id="frases" class="reasons-section section-chapter" aria-labelledby="quotes-heading">
+      <div class="container">
+        <div class="chapter-header reveal-block">
+          <h2 id="quotes-heading" class="editorial-heading">
+            Un millón de razones para <em>elegirte</em>
+          </h2>
+        </div>
+
+        <!-- Altar Abierto de Frase Activa (Flotando directamente sobre el cielo) -->
+        <div class="universe-quote-stage reveal-block" aria-live="polite" aria-atomic="true">
+          <div class="universe-quote-aura" aria-hidden="true"></div>
+          <span class="universe-quote-topic" id="spotlight-theme">Crecimiento mutuo</span>
+          <blockquote class="universe-quote-text" id="spotlight-text">
+            “No quiero una historia perfecta, quiero una historia real en la que podamos seguir creciendo juntos”
+          </blockquote>
+
+          <div class="universe-quote-controls">
+            <button type="button" id="btn-nueva-frase" class="btn-couture btn-couture--subtle">
+              <span class="btn-couture__shimmer" aria-hidden="true"></span>
+              <i data-lucide="sparkles" class="btn-couture__icon" aria-hidden="true"></i>
+              <span class="btn-couture__label">Regalame otra razón para sonreír</span>
+            </button>
+            <span class="universe-quote-index" id="quote-index-readout" aria-hidden="true">01 / 15</span>
+          </div>
+        </div>
+
+        <!-- Constelación Tipográfica Abierta de las 5 Razones Fundamentales -->
+        <div class="sky-inscriptions reveal-stagger" id="quotes-grid" aria-label="Frases escritas en nuestro universo">
+          <button type="button" class="reason-card sky-inscription" data-quote-index="0">
+            <span class="sky-inscription__topic">Crecimiento mutuo</span>
+            <span class="sky-inscription__text">No quiero una historia perfecta, quiero una historia real en la que podamos seguir creciendo juntos</span>
+          </button>
+
+          <button type="button" class="reason-card sky-inscription sky-inscription--offset" data-quote-index="1">
+            <span class="sky-inscription__topic">Felicidad</span>
+            <span class="sky-inscription__text">Que nunca nos falten motivos para sonreír, abrazarnos y recordar por qué nos elegimos</span>
+          </button>
+
+          <button type="button" class="reason-card sky-inscription" data-quote-index="2">
+            <span class="sky-inscription__topic">Superación de dificultades</span>
+            <span class="sky-inscription__text">Los días difíciles también forman parte del amor. Lo importante es nunca olvidar que estamos del mismo lado</span>
+          </button>
+
+          <button type="button" class="reason-card sky-inscription sky-inscription--offset" data-quote-index="3">
+            <span class="sky-inscription__topic">Elegirse todos los días</span>
+            <span class="sky-inscription__text">No importa cuántos años pasen, siempre voy a encontrar nuevas razones para enamorarme de vos</span>
+          </button>
+
+          <button type="button" class="reason-card sky-inscription sky-inscription--centered" data-quote-index="4">
+            <span class="sky-inscription__topic">Sueños compartidos</span>
+            <span class="sky-inscription__text">Quiero que nuestros sueños sean más grandes que nuestros miedos</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         6. CARTA DE AMOR INTERACTIVA (LoveLetterExperience — FASE 3)
+         ===================================================================== -->
+    <section id="carta" class="letter-section section-chapter" data-letter-phase="sealed" aria-labelledby="letter-heading">
+      <!-- Capa ambiental sutil de corazones y partículas luminosas en los márgenes -->
+      <div id="letter-ambient-layer" class="letter-ambient-layer" aria-hidden="true"></div>
+
+      <div class="container letter-container">
+        <div class="chapter-header reveal-block">
+          <h2 id="letter-heading" class="editorial-heading">
+            Unas palabras <em>para vos</em>
+          </h2>
+          <p class="chapter-subtitle" id="letter-hint">Algunas palabras merecen ser escritas en una carta</p>
+        </div>
+
+        <div class="love-letter-stage reveal-block" id="love-letter-stage">
+          <!-- Iluminación cálida ambiental detrás del sobre y la carta -->
+          <div id="letter-warm-glow" class="letter-warm-glow" aria-hidden="true"></div>
+
+          <!-- PRESENTACIÓN DEL SOBRE ROMÁNTICO (CREMA, ROSA Y VIOLETA CON SELLO DE CORAZÓN) -->
+          <div id="love-envelope-wrap" class="love-envelope-wrap">
+            <button
+              type="button"
+              id="btn-envelope-card"
+              class="love-envelope-hit"
+              aria-expanded="false"
+              aria-controls="letter-sheet"
+              aria-label="Abrir el sobre de la carta de amor"
+            >
+              <span id="love-envelope" class="love-envelope" aria-hidden="true">
+                <span class="love-envelope__shadow"></span>
+                <span class="love-envelope__back"></span>
+
+                <!-- Hoja de papel crema real asomando al abrirse la solapa 3D -->
+                <span id="love-envelope-paper" class="love-envelope__paper">
+                  <span class="peek-paper__heading">Para mi Mapache Malvado</span>
+                  <span class="peek-paper__line peek-paper__line--1"></span>
+                  <span class="peek-paper__line peek-paper__line--2"></span>
+                  <span class="peek-paper__line peek-paper__line--3"></span>
+                </span>
+
+                <!-- Pliegues realistas crema/rosado/violeta del sobre -->
+                <span class="love-envelope__fold love-envelope__fold--left"></span>
+                <span class="love-envelope__fold love-envelope__fold--right"></span>
+                <span class="love-envelope__fold love-envelope__fold--bottom"></span>
+                <span class="love-envelope__border"></span>
+
+                <!-- Solapa superior con rotación 3D real (cara exterior crema + forro rosado interior) -->
+                <span id="love-envelope-flap" class="love-envelope__flap">
+                  <span class="love-envelope__flap-front"></span>
+                  <span class="love-envelope__flap-inner"></span>
+                </span>
+
+                <!-- Sello de lacre en forma de corazón -->
+                <span id="love-envelope-seal" class="love-envelope__seal">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                  </svg>
+                </span>
+              </span>
+            </button>
+
+            <div id="love-envelope-prompt" class="love-envelope-prompt">
+              <p id="love-envelope-teaser" class="love-envelope-teaser">Tengo algo que quiero decirte...</p>
+              <button
+                type="button"
+                id="btn-abrir-sobre"
+                class="btn-letter-open"
+                aria-expanded="false"
+                aria-controls="letter-sheet"
+              >
+                <span class="btn-letter-open__shimmer" aria-hidden="true"></span>
+                <span class="btn-letter-open__label">Abrir mi carta ❤️</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- CARTA DE PAPEL REAL REVELADA -->
+          <article
+            id="letter-sheet"
+            class="letter-paper"
+            tabindex="-1"
+            role="region"
+            aria-label="Carta de amor para mi Mapache Malvado"
+            aria-live="polite"
+            hidden
+          >
+            <span class="letter-paper__sheen" aria-hidden="true"></span>
+            <span class="letter-paper__frame" aria-hidden="true"></span>
+            <span class="letter-paper__corner letter-paper__corner--tl" aria-hidden="true"></span>
+            <span class="letter-paper__corner letter-paper__corner--tr" aria-hidden="true"></span>
+            <span class="letter-paper__corner letter-paper__corner--bl" aria-hidden="true"></span>
+            <span class="letter-paper__corner letter-paper__corner--br" aria-hidden="true"></span>
+
+            <header class="letter-paper__header">
+              <span class="letter-paper__wax-mark" aria-hidden="true">♥</span>
+              <span id="letter-paper-date" class="letter-paper__date">25 de diciembre de 2021 · Para siempre</span>
+            </header>
+
+            <div id="letter-body" class="letter-paper__body">
+              <!-- Revelado progresivamente mediante TypingEffect -->
+            </div>
+
+            <!-- FOTOGRAFÍA PERSONAL FINAL (REVELADA AL TERMINAR LA CARTA) -->
+            <figure id="letter-final-photo" class="letter-final-photo" hidden>
+              <div class="letter-photo-frame">
+                <div class="letter-photo-frame__glow" aria-hidden="true"></div>
+                <div class="letter-photo-frame__mat">
+                  <img
+                    id="letter-photo-img"
+                    src="assets/images/foto2.jpg"
+                    alt="Nosotros dos juntos en un momento especial de nuestra historia"
+                    class="letter-photo-frame__img"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                  <div id="letter-photo-placeholder" class="letter-photo-placeholder" hidden>
+                    <i data-lucide="heart" aria-hidden="true"></i>
+                    <span>Espacio reservado para nuestra fotografía especial</span>
+                    <small>Configurable en js/letter/loveLetterData.js</small>
+                  </div>
+                </div>
+              </div>
+              <figcaption id="letter-photo-caption" class="letter-photo-caption">
+                Y todavía quiero vivir muchísimos momentos más con vos. ❤️
+              </figcaption>
+            </figure>
+
+            <footer class="letter-paper__footer">
+              <button type="button" id="btn-saltar-escritura" class="paper-action-btn paper-action-btn--primary" hidden>
+                <i data-lucide="book-open" aria-hidden="true"></i>
+                <span>Leer carta completa</span>
+              </button>
+              <button type="button" id="btn-releer-carta" class="paper-action-btn" hidden>
+                <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+                <span>Volver a leer la carta</span>
+              </button>
+              <button type="button" id="btn-cerrar-sobre" class="paper-action-btn paper-action-btn--subtle">
+                <i data-lucide="x" aria-hidden="true"></i>
+                <span>Cerrar carta</span>
+              </button>
+            </footer>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         7. PROMESA DE AMOR
+         ===================================================================== -->
+    <section id="promesa" class="promise-section section-chapter" aria-labelledby="promise-heading">
+      <div class="container promise-container">
+        <div class="promise-visual reveal-block" aria-hidden="true">
+          <div class="promise-halo"></div>
+          <svg class="promise-heart-svg" viewBox="0 0 320 300" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="heartCoreGlow" cx="50%" cy="46%" r="52%">
+                <stop offset="0%" stop-color="#D77AA9" stop-opacity="0.72" />
+                <stop offset="50%" stop-color="#351638" stop-opacity="0.45" />
+                <stop offset="100%" stop-color="#08091D" stop-opacity="0" />
+              </radialGradient>
+              <linearGradient id="heartRim" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#E8CE9B" />
+                <stop offset="50%" stop-color="#D77AA9" />
+                <stop offset="100%" stop-color="#FFF8F2" />
+              </linearGradient>
+              <filter id="softHeartBlur" x="-30%" y="-30%" width="160%" height="160%">
+                <feGaussianBlur stdDeviation="6" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+
+            <ellipse class="promise-orbit promise-orbit--outer" cx="160" cy="152" rx="136" ry="112" fill="none" stroke="rgba(232, 206, 155, 0.2)" stroke-width="0.9" stroke-dasharray="2 8" />
+            <ellipse class="promise-orbit promise-orbit--inner" cx="160" cy="152" rx="108" ry="88" fill="none" stroke="rgba(215, 122, 169, 0.24)" stroke-width="0.9" stroke-dasharray="2 9" />
+
+            <circle cx="160" cy="152" r="96" fill="url(#heartCoreGlow)" opacity="0.55" />
+
+            <g class="promise-heart-beat" filter="url(#softHeartBlur)">
+              <path
+                d="M160 232 C156 229, 76 178, 76 118 C76 84, 102 62, 130 62 C146 62, 155 71, 160 82 C165 71, 174 62, 190 62 C218 62, 244 84, 244 118 C244 178, 164 229, 160 232 Z"
+                fill="rgba(215, 122, 169, 0.14)"
+                stroke="url(#heartRim)"
+                stroke-width="2"
+              />
+              <path
+                d="M160 214 C157 211, 93 169, 93 121 C93 96, 112 79, 133 79 C146 79, 154 87, 160 96 C166 87, 174 79, 187 79 C208 79, 227 96, 227 121 C227 169, 163 211, 160 214 Z"
+                fill="rgba(232, 206, 155, 0.06)"
+                stroke="rgba(232, 206, 155, 0.5)"
+                stroke-width="0.9"
+              />
+            </g>
+
+            <g class="promise-stars">
+              <path class="orbit-star orbit-star--1" d="M56 76 L58.5 84 L66.5 86.5 L58.5 89 L56 97 L53.5 89 L45.5 86.5 L53.5 84 Z" fill="#E8CE9B" />
+              <path class="orbit-star orbit-star--2" d="M266 64 L268 70 L274 72 L268 74 L266 80 L264 74 L258 72 L264 70 Z" fill="#D77AA9" />
+              <path class="orbit-star orbit-star--3" d="M276 206 L278.5 214 L286.5 216.5 L278.5 219 L276 227 L273.5 219 L265.5 216.5 L273.5 214 Z" fill="#E8CE9B" />
+              <path class="orbit-star orbit-star--4" d="M48 214 L50 220 L56 222 L50 224 L48 230 L46 224 L40 222 L46 220 Z" fill="#FFF8F2" />
+              <circle cx="160" cy="34" r="2.4" fill="#E8CE9B" />
+              <circle cx="294" cy="144" r="2.2" fill="#D77AA9" />
+              <circle cx="28" cy="150" r="2" fill="#FFF8F2" />
+              <circle cx="160" cy="268" r="2.4" fill="#D77AA9" />
+            </g>
+          </svg>
+        </div>
+
+        <h2 id="promise-heading" class="promise-statement reveal-block">
+          No sé cuántas páginas tendrá nuestra historia, pero quiero seguir escribiendo cada una de ellas con vos
+        </h2>
+
+        <p class="promise-gratitude reveal-block">
+          Gracias por aquel sí. Gracias por ser parte de mi vida
+        </p>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         8. CIERRE CINEMATOGRÁFICO (CONSTELACIÓN EN FORMA DE CORAZÓN)
+         ===================================================================== -->
+    <section id="cierre" class="finale-section" aria-labelledby="finale-heading">
+      <div class="finale-horizon" aria-hidden="true"></div>
+      <div class="finale-hearts-layer" id="finale-hearts-layer" aria-hidden="true"></div>
+
+      <div class="container finale-container">
+        <!-- Estrella Central Luminosa de Observatorio -->
+        <div class="finale-north-star reveal-block" aria-hidden="true">
+          <span class="finale-north-star__halo"></span>
+          <span class="finale-north-star__ray finale-north-star__ray--v"></span>
+          <span class="finale-north-star__ray finale-north-star__ray--h"></span>
+          <span class="finale-north-star__core"></span>
+        </div>
+
+        <div class="constellation-wrap" aria-hidden="true">
+          <svg id="heart-constellation" class="constellation-svg" viewBox="0 0 420 340" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <filter id="starSparkGlow" x="-60%" y="-60%" width="220%" height="220%">
+                <feGaussianBlur stdDeviation="3.4" result="glow" />
+                <feMerge>
+                  <feMergeNode in="glow" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+
+            <g class="constellation-lines" fill="none" stroke="rgba(232, 206, 155, 0.56)" stroke-width="1.15" stroke-linecap="round">
+              <path class="constellation-path" d="M210 108 L178 72 L134 62 L92 84 L74 128 L88 176 L124 222 L168 262 L210 296 L252 262 L296 222 L332 176 L346 128 L328 84 L286 62 L242 72 Z" />
+              <path class="constellation-path constellation-path--faint" d="M210 108 L210 296" stroke="rgba(215, 122, 169, 0.28)" stroke-dasharray="3 6" />
+              <path class="constellation-path constellation-path--faint" d="M88 176 L210 108 L332 176" stroke="rgba(232, 206, 155, 0.22)" stroke-dasharray="2 6" />
+            </g>
+
+            <g class="constellation-nodes" filter="url(#starSparkGlow)">
+              <circle class="c-star c-star--major" cx="210" cy="108" r="4.4" fill="#D77AA9" />
+              <circle class="c-star" cx="178" cy="72" r="3" fill="#FFF8F2" />
+              <circle class="c-star c-star--gold" cx="134" cy="62" r="3.6" fill="#E8CE9B" />
+              <circle class="c-star" cx="92" cy="84" r="2.8" fill="#FFF8F2" />
+              <circle class="c-star c-star--gold" cx="74" cy="128" r="3.4" fill="#E8CE9B" />
+              <circle class="c-star" cx="88" cy="176" r="2.9" fill="#D77AA9" />
+              <circle class="c-star" cx="124" cy="222" r="3.2" fill="#FFF8F2" />
+              <circle class="c-star c-star--gold" cx="168" cy="262" r="2.8" fill="#E8CE9B" />
+              <circle class="c-star c-star--major" cx="210" cy="296" r="4.8" fill="#E8CE9B" />
+              <circle class="c-star c-star--gold" cx="252" cy="262" r="2.8" fill="#E8CE9B" />
+              <circle class="c-star" cx="296" cy="222" r="3.2" fill="#FFF8F2" />
+              <circle class="c-star" cx="332" cy="176" r="2.9" fill="#D77AA9" />
+              <circle class="c-star c-star--gold" cx="346" cy="128" r="3.4" fill="#E8CE9B" />
+              <circle class="c-star" cx="328" cy="84" r="2.8" fill="#FFF8F2" />
+              <circle class="c-star c-star--gold" cx="286" cy="62" r="3.6" fill="#E8CE9B" />
+              <circle class="c-star" cx="242" cy="72" r="3" fill="#FFF8F2" />
+
+              <circle class="c-star c-star--ambient" cx="42" cy="74" r="1.6" fill="#FFF8F2" />
+              <circle class="c-star c-star--ambient" cx="378" cy="96" r="1.8" fill="#E8CE9B" />
+              <circle class="c-star c-star--ambient" cx="364" cy="252" r="1.6" fill="#D77AA9" />
+              <circle class="c-star c-star--ambient" cx="56" cy="248" r="1.7" fill="#E8CE9B" />
+              <circle class="c-star c-star--ambient" cx="210" cy="30" r="2" fill="#FFF8F2" />
+            </g>
+          </svg>
+        </div>
+
+        <h2 id="finale-heading" class="finale-title reveal-block">
+          Entre millones de estrellas, mi favorita siempre vas a ser vos
+        </h2>
+
+        <!-- Retrato Personal Destacado en el Gran Final -->
+        <figure class="finale-portrait reveal-block">
+          <div class="finale-portrait__frame">
+            <img
+              src="assets/images/foto2.jpg"
+              alt="Nosotros dos juntos bajo nuestro cielo estrellado"
+              class="finale-portrait__img"
+              loading="lazy"
+              decoding="async"
+            >
+          </div>
+        </figure>
+
+        <p class="finale-anniversary reveal-block">
+          Gracias por aquel sí del 25 de diciembre de 2021
+        </p>
+
+        <p class="finale-signature reveal-block">
+          Te amo, mi Mapache Malvado. ❤️
+        </p>
+
+        <div class="finale-actions reveal-block">
+          <button type="button" id="btn-ultimo-secreto" class="btn-whisper btn-whisper--rose" aria-haspopup="dialog" aria-controls="secret-modal">
+            <i data-lucide="sparkles" aria-hidden="true"></i>
+            <span>Descubrir último secreto</span>
+          </button>
+          <button type="button" id="btn-volver-inicio" class="btn-whisper btn-whisper--gold">
+            <i data-lucide="arrow-up" aria-hidden="true"></i>
+            <span>Volver al comienzo</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Silueta Suave de Horizonte Final -->
+      <svg class="finale-silhouette" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0 120 Q280 55 560 105 T1120 82 Q1300 62 1440 98 L1440 160 L0 160 Z" fill="rgba(8, 9, 29, 0.88)" />
+      </svg>
+    </section>
+  </main>
+
+  <!-- =======================================================================
+       VISOR AMPLIADO DE FOTOGRAFÍAS (MemoryViewer — LIGHTBOX CINEMATOGRÁFICO)
+       ======================================================================= -->
+  <div
+    id="photo-modal"
+    class="photo-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    hidden
+  >
+    <div class="photo-modal__backdrop" data-close-modal="true"></div>
+    <div class="photo-modal__ambient" aria-hidden="true"></div>
+    <div class="photo-modal__dialog">
+      <button type="button" id="modal-close" class="modal-icon-btn modal-close-btn" aria-label="Cerrar visor de fotografía">
+        <i data-lucide="x" aria-hidden="true"></i>
+      </button>
+
+      <div class="photo-modal__stage">
+        <button type="button" id="modal-prev" class="modal-nav-btn modal-nav-btn--prev" aria-label="Fotografía anterior">
+          <i data-lucide="chevron-left" aria-hidden="true"></i>
+        </button>
+
+        <figure id="modal-figure" class="photo-modal__figure">
+          <div class="photo-modal__frame">
+            <img id="modal-image" src="" alt="" class="photo-modal__img">
+            <div id="modal-missing" class="memory-missing" hidden>
+              <span>No se pudo cargar esta fotografía</span>
+            </div>
+          </div>
+
+          <figcaption class="photo-modal__meta">
+            <div class="photo-modal__heading-row">
+              <h3 id="modal-title" class="photo-modal__title"></h3>
+              <span id="modal-date" class="photo-modal__date" hidden></span>
+            </div>
+            <p id="modal-caption" class="photo-modal__caption"></p>
+            <p id="modal-description" class="photo-modal__description" hidden></p>
+            <span id="modal-counter" class="photo-modal__counter">01 / 03</span>
+          </figcaption>
+        </figure>
+
+        <button type="button" id="modal-next" class="modal-nav-btn modal-nav-btn--next" aria-label="Fotografía siguiente">
+          <i data-lucide="chevron-right" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       ÚLTIMO SECRETO (MODAL ACCESIBLE DEL GRAN FINAL)
+       ======================================================================= -->
+  <div
+    id="secret-modal"
+    class="secret-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="secret-modal-title"
+    hidden
+  >
+    <div class="secret-modal__backdrop" data-close-secret="true"></div>
+    <div class="secret-modal__dialog" tabindex="-1">
+      <button
+        type="button"
+        id="secret-modal-close"
+        class="modal-icon-btn secret-modal__close"
+        aria-label="Cerrar último secreto"
+      >
+        <i data-lucide="x" aria-hidden="true"></i>
+      </button>
+
+      <div class="secret-modal__crest" aria-hidden="true">✦</div>
+      <p class="secret-modal__eyebrow">Un último secreto para vos</p>
+      <h3 id="secret-modal-title" class="secret-modal__title">
+        Si volviera al 25 de diciembre de 2021…
+      </h3>
+      <p class="secret-modal__body">
+        Te volvería a elegir sin dudarlo ni un segundo. En cada universo posible, entre todas las estrellas del cielo, mi lugar favorito siempre sería a tu lado.
+      </p>
+      <p class="secret-modal__sign">
+        Siempre tuyo, para mi Mapache Malvado. ❤️
+      </p>
+
+      <div class="secret-modal__actions">
+        <button type="button" id="btn-cerrar-secreto" class="btn-whisper btn-whisper--gold">
+          <span>Guardar este secreto</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       REPRODUCTOR MUSICAL COMPACTO Y ELEGANTE (YOUTUBE IFRAME API)
+       ======================================================================= -->
+  <aside id="music-player" class="music-dock is-hidden is-collapsed" aria-label="Reproductor musical de nuestra historia">
+    <div class="music-hearts-emitter" id="music-hearts-emitter" aria-hidden="true"></div>
+
+    <!-- Panel Desplegable Superior (Progreso interactivo, volumen, botones y recuperación de errores) -->
+    <div class="music-dock__tray" id="music-controls-panel">
+      <div class="music-tray__header">
+        <div class="music-track-meta">
+          <span class="music-track-title">Amor</span>
+          <span class="music-track-artist">Emmanuel Cortes</span>
+        </div>
+        <span class="music-tray__badge" id="music-tray-state">En pausa</span>
+      </div>
+
+      <div class="music-seek-block">
+        <div class="music-seek-wrap">
+          <div class="music-progress" aria-hidden="true">
+            <div class="music-progress__ticks">
+              <span class="music-progress__tick" style="left: 17.6%" title="00:35"></span>
+              <span class="music-progress__tick" style="left: 22.6%" title="00:45"></span>
+              <span class="music-progress__tick" style="left: 49.2%" title="01:38"></span>
+              <span class="music-progress__tick" style="left: 54.3%" title="01:48"></span>
+            </div>
+            <div class="music-progress__bar" id="music-progress-bar"></div>
+          </div>
+          <span class="music-progress__thumb" id="music-progress-thumb" aria-hidden="true"></span>
+          <input
+            type="range"
+            id="music-seek-slider"
+            class="music-seek-slider"
+            min="0"
+            max="199"
+            step="0.5"
+            value="0"
+            aria-label="Posición de la canción"
+          >
+        </div>
+        <div class="music-seek-clocks" aria-hidden="true">
+          <span id="music-elapsed-clock">00:00</span>
+          <span id="music-duration-clock">03:19</span>
+        </div>
+      </div>
+
+      <!-- Contenedor legado preservado para compatibilidad -->
+      <div id="lyric-fragment-stage" class="lyric-fragment-stage" aria-live="polite" hidden>
+        <p id="lyric-fragment-text" class="lyric-fragment-text"></p>
+      </div>
+
+      <div class="music-transport">
+        <button type="button" id="btn-seek-back" class="dock-icon-btn" aria-label="Retroceder 10 segundos" title="Retroceder 10 s">
+          <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+        </button>
+        <button type="button" id="btn-play" class="dock-action-btn dock-action-btn--primary" aria-label="Reproducir música">
+          <i data-lucide="play" aria-hidden="true"></i>
+          <span>Reproducir</span>
+        </button>
+        <button type="button" id="btn-pause" class="dock-action-btn" aria-label="Pausar música" disabled>
+          <i data-lucide="pause" aria-hidden="true"></i>
+          <span>Pausar</span>
+        </button>
+        <button type="button" id="btn-seek-forward" class="dock-icon-btn" aria-label="Adelantar 10 segundos" title="Adelantar 10 s">
+          <i data-lucide="rotate-cw" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div class="music-volume">
+        <button type="button" id="btn-mute" class="dock-icon-btn" aria-label="Silenciar o activar sonido">
+          <i data-lucide="volume-2" id="volume-icon" aria-hidden="true"></i>
+        </button>
+        <input
+          type="range"
+          id="volume-slider"
+          class="volume-slider"
+          min="0"
+          max="100"
+          value="70"
+          aria-label="Volumen de la música"
+        >
+        <span class="volume-readout" id="volume-readout">70%</span>
+      </div>
+    </div>
+
+    <!-- Aviso amigable cuando el navegador bloquea reproducción automática tras carga -->
+    <div id="music-autoplay-hint" class="music-autoplay-hint" role="status" aria-live="polite" hidden>
+      <span class="music-autoplay-hint__text">Tocá para iniciar nuestra canción</span>
+      <button type="button" id="btn-manual-start-music" class="music-autoplay-hint__btn">
+        Reproducir ahora
+      </button>
+    </div>
+
+    <!-- Error amigable (visible solo si ocurre un fallo en YouTube) -->
+    <div id="music-error" class="music-error" role="status" hidden>
+      <p id="music-error-msg" class="music-error__msg">
+        No pudimos reproducir el audio desde aquí. Podés reintentar o abrir nuestra canción en YouTube.
+      </p>
+      <div class="music-error__actions">
+        <button type="button" id="btn-retry-music" class="music-error__btn">Reintentar</button>
+        <a
+          href="https://www.youtube.com/watch?v=TX-1dI8t6WM"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="music-error__link"
+        >
+          Abrir en YouTube
+        </a>
+      </div>
+    </div>
+
+    <!-- Cápsula Ultracompacta Siempre Visible Sin Obstaculizar -->
+    <div class="music-dock__bar">
+      <div class="music-dock__bar-progress" aria-hidden="true">
+        <span class="music-dock__bar-fill" id="music-bar-fill"></span>
+      </div>
+
+      <div class="music-equalizer" id="music-equalizer" aria-hidden="true">
+        <span class="eq-bar"></span>
+        <span class="eq-bar"></span>
+        <span class="eq-bar"></span>
+        <span class="eq-bar"></span>
+        <span class="eq-bar"></span>
+      </div>
+
+      <div class="music-dock__info">
+        <span class="music-status-dot" id="music-status-dot" aria-hidden="true"></span>
+        <span class="music-status-text" id="music-status-text">Nuestra canción</span>
+        <span class="music-time" id="music-time">00:00 / 00:00</span>
+      </div>
+
+      <div class="music-dock__actions">
+        <button type="button" id="btn-quick-toggle" class="dock-play-pill" aria-label="Reproducir o pausar música">
+          <i data-lucide="play" aria-hidden="true"></i>
+        </button>
+        <button type="button" id="btn-player-collapse" class="dock-expand-btn" aria-label="Mostrar controles de sonido" aria-expanded="false">
+          <i data-lucide="sliders-horizontal" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Host persistente de YouTube IFrame API en raíz de <body> (nunca hereda .is-hidden ni transformaciones del dock) -->
+  <div class="yt-mount-shell" aria-hidden="true">
+    <div id="yt-player-host"></div>
+  </div>
+</body>
+</html>
