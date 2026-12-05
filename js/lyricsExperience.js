@@ -21,6 +21,8 @@
   };
 
   const setBodyFocusFlag = (active) => {
+    // En móviles no mutar clases de <body> durante el audio para evitar recálculo global de estilos
+    if (window.innerWidth < 900 || document.body.classList.contains('is-mobile-compositor')) return;
     document.body.classList.toggle('is-lyrics-focus', Boolean(active));
   };
 

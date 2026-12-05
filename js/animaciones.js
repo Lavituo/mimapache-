@@ -150,7 +150,7 @@
    * Lluvia suave de estrellas fugaces (usada durante la introducción musical).
    */
   const triggerStarShower = () => {
-    if (prefersReducedMotion()) return;
+    if (prefersReducedMotion() || isMobileCompositorMode()) return;
     if (window.UniverseController && window.UniverseController.isWebGLActive()) {
       window.UniverseController.triggerStarShower(isCompactDevice() ? 3 : 5);
       return;
@@ -714,7 +714,7 @@
   };
 
   const startFloatingPhrases = () => {
-    if (state.whisperTimerId !== null) return;
+    if (state.whisperTimerId !== null || isMobileCompositorMode()) return;
     if (!state.whisperPool.length) refillWhisperPool();
 
     const intervalMs = isDesktopWide() ? 3900 : 6200;
@@ -1110,7 +1110,7 @@
   };
 
   const triggerHeartRain = (durationMs = 4600) => {
-    if (prefersReducedMotion()) return;
+    if (prefersReducedMotion() || isMobileCompositorMode()) return;
     state.heartRainUntil = performance.now() + durationMs;
     const initialBurst = isCompactDevice() ? 8 : 14;
     for (let i = 0; i < initialBurst; i += 1) {
@@ -1148,7 +1148,7 @@
   };
 
   const burstSparklesAt = (clientX, clientY, count = 18) => {
-    if (prefersReducedMotion()) return;
+    if (prefersReducedMotion() || isMobileCompositorMode()) return;
     const palette = ['#E8CE9B', '#D77AA9', '#FFF8F2', '#E9ACC9'];
     const safeCount = isCompactDevice() ? Math.min(count, 12) : count;
 
@@ -1449,7 +1449,7 @@
   };
 
   const startFinaleHearts = () => {
-    if (prefersReducedMotion() || state.finaleHeartInterval) return;
+    if (prefersReducedMotion() || isMobileCompositorMode() || state.finaleHeartInterval) return;
     spawnFinaleHeartNode();
     state.finaleHeartInterval = window.setInterval(
       spawnFinaleHeartNode,

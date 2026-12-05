@@ -57,7 +57,7 @@
 
   const startAmbientSparks = () => {
     stopAmbientSparks();
-    if (prefersReducedMotion()) return;
+    if (prefersReducedMotion() || window.innerWidth < 900 || document.body.classList.contains('is-mobile-compositor')) return;
     for (let i = 0; i < (isCompactViewport() ? 2 : 4); i += 1) {
       spawnGallerySpark();
     }

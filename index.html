@@ -14,12 +14,15 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Dancing+Script:wght@500;600;700&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
 
-  <!-- Stylesheets Cinematográficos -->
-  <link rel="stylesheet" href="css/styles.css">
-  <link rel="stylesheet" href="css/mi-mapache.css">
+  <!-- Preload inmediato de la ilustración principal del Hero (móvil y escritorio) -->
+  <link rel="preload" as="image" href="assets/images/mapaches-hero-mobile.jpg?v=3" media="(max-width: 768px)">
+  <link rel="preload" as="image" href="assets/images/mapaches-hero.jpg?v=3" media="(min-width: 769px)">
 
-  <!-- Three.js (WebGL Universo 3D — precarga no bloqueante + importmap) -->
-  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js">
+  <!-- Stylesheets Cinematográficos -->
+  <link rel="stylesheet" href="css/styles.css?v=3">
+  <link rel="stylesheet" href="css/mi-mapache.css?v=3">
+
+  <!-- Three.js (importmap bajo demanda: solo se importa en escritorio desde universeController.js) -->
   <script type="importmap">
     {
       "imports": {
@@ -36,32 +39,41 @@
   <script defer src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
 
   <!-- Motor del Universo Visual 3D (Fachada síncrona + Módulo WebGL Three.js) -->
-  <script defer src="js/universe/universeBridge.js"></script>
-  <script type="module" src="js/universe/universeController.js"></script>
+  <script defer src="js/universe/universeBridge.js?v=3"></script>
+  <script type="module" src="js/universe/universeController.js?v=3"></script>
 
   <!-- Módulos del Proyecto (Arquitectura preservada + experiencia sincronizada de letra) -->
-  <script defer src="js/counter/loveCounterData.js"></script>
-  <script defer src="js/counter/loveCounterEngine.js"></script>
-  <script defer src="js/counter/loveCounterExperience.js"></script>
-  <script defer src="js/contador.js"></script>
-  <script defer src="js/animaciones.js"></script>
-  <script defer src="js/reproductor.js"></script>
-  <script defer src="js/lyricsData.js"></script>
-  <script defer src="js/lyricsAnimations.js"></script>
-  <script defer src="js/lyricsExperience.js"></script>
-  <script defer src="js/lyricsSync.js"></script>
-  <script defer src="js/letter/loveLetterData.js"></script>
-  <script defer src="js/letter/typingEffect.js"></script>
-  <script defer src="js/letter/envelopeAnimation.js"></script>
-  <script defer src="js/letter/letterContent.js"></script>
-  <script defer src="js/letter/loveLetterExperience.js"></script>
-  <script defer src="js/gallery/memoryData.js"></script>
-  <script defer src="js/gallery/memoryViewer.js"></script>
-  <script defer src="js/gallery/memoryAlbum.js"></script>
-  <script defer src="js/gallery/memoryGallery.js"></script>
-  <script defer src="js/main.js"></script>
+  <script defer src="js/counter/loveCounterData.js?v=3"></script>
+  <script defer src="js/counter/loveCounterEngine.js?v=3"></script>
+  <script defer src="js/counter/loveCounterExperience.js?v=3"></script>
+  <script defer src="js/contador.js?v=3"></script>
+  <script defer src="js/animaciones.js?v=3"></script>
+  <script defer src="js/reproductor.js?v=3"></script>
+  <script defer src="js/lyricsData.js?v=3"></script>
+  <script defer src="js/lyricsAnimations.js?v=3"></script>
+  <script defer src="js/lyricsExperience.js?v=3"></script>
+  <script defer src="js/lyricsSync.js?v=3"></script>
+  <script defer src="js/letter/loveLetterData.js?v=3"></script>
+  <script defer src="js/letter/typingEffect.js?v=3"></script>
+  <script defer src="js/letter/envelopeAnimation.js?v=3"></script>
+  <script defer src="js/letter/letterContent.js?v=3"></script>
+  <script defer src="js/letter/loveLetterExperience.js?v=3"></script>
+  <script defer src="js/gallery/memoryData.js?v=3"></script>
+  <script defer src="js/gallery/memoryViewer.js?v=3"></script>
+  <script defer src="js/gallery/memoryAlbum.js?v=3"></script>
+  <script defer src="js/gallery/memoryGallery.js?v=3"></script>
+  <script defer src="js/main.js?v=3"></script>
 </head>
 <body class="is-pre-entry">
+  <script>
+    (function () {
+      var w = window.innerWidth || 1280;
+      var coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+      if (w < 900 || (coarse && w < 1024)) {
+        document.body.classList.add('is-mobile-compositor');
+      }
+    })();
+  </script>
   <a href="#historia" class="skip-link">Ir a nuestra historia</a>
 
   <!-- =======================================================================
@@ -266,13 +278,16 @@
     <!-- Escena Ilustrada Original: Dos Mapaches, Nubes Suaves y Luna Luminosa -->
     <div class="hero-storybook-scene" aria-hidden="true">
       <picture class="hero-storybook-art">
-        <source media="(max-width: 768px)" srcset="assets/images/mapaches-hero-mobile.webp" type="image/webp">
+        <source media="(max-width: 768px)" srcset="assets/images/mapaches-hero-mobile.webp?v=3" type="image/webp">
+        <source srcset="assets/images/mapaches-hero.webp?v=3" type="image/webp">
+        <source media="(max-width: 768px)" srcset="assets/images/mapaches-hero-mobile.jpg?v=3" type="image/jpeg">
         <img
-          src="assets/images/mapaches-hero.webp"
+          src="assets/images/mapaches-hero.jpg?v=3"
           width="1376"
           height="768"
-          alt="Dos mapaches acurrucados juntos sobre una nube contemplando un cielo rosa y lavanda con luna luminosa"
+          alt=""
           class="hero-storybook-img"
+          loading="eager"
           fetchpriority="high"
           decoding="async"
         >
@@ -410,15 +425,18 @@
                 <circle cx="17" cy="27" r="3.6" fill="#C8B4EE" fill-opacity="0.78"/>
                 <circle cx="31" cy="14" r="3.2" fill="#EBA6CE" fill-opacity="0.8"/>
               </svg>
-              <img
-                src="assets/images/mapaches-story.webp"
-                width="840"
-                height="627"
-                alt="Dos mapaches abrazando un corazón luminoso entre peonías rosas y flores lavanda"
-                class="story-illustration-img"
-                loading="lazy"
-                decoding="async"
-              >
+              <picture class="story-illustration-picture">
+                <source srcset="assets/images/mapaches-story.webp?v=3" type="image/webp">
+                <img
+                  src="assets/images/mapaches-story.jpg?v=3"
+                  width="840"
+                  height="627"
+                  alt="Dos mapaches abrazando un corazón luminoso entre flores rosas y lavanda"
+                  class="story-illustration-img"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </picture>
               <svg class="story-floral-corner story-floral-corner--br" viewBox="0 0 48 48" fill="none" aria-hidden="true">
                 <path d="M8 40 C12 24, 24 12, 40 8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
                 <circle cx="24" cy="20" r="5" fill="#F5C5DC" fill-opacity="0.75"/>
@@ -1001,13 +1019,15 @@
          ===================================================================== -->
     <section id="cierre" class="finale-section" aria-labelledby="finale-heading">
       <div class="finale-storybook-backdrop" aria-hidden="true">
-        <picture>
-          <source media="(max-width: 768px)" srcset="assets/images/mapaches-finale-mobile.webp" type="image/webp">
+        <picture class="finale-storybook-art">
+          <source media="(max-width: 768px)" srcset="assets/images/mapaches-finale-mobile.webp?v=3" type="image/webp">
+          <source srcset="assets/images/mapaches-finale.webp?v=3" type="image/webp">
+          <source media="(max-width: 768px)" srcset="assets/images/mapaches-finale-mobile.jpg?v=3" type="image/jpeg">
           <img
-            src="assets/images/mapaches-finale.webp"
+            src="assets/images/mapaches-finale.jpg?v=3"
             width="1376"
             height="768"
-            alt="Dos mapaches juntos contemplando una luna luminosa en un cielo nocturno púrpura estrellado"
+            alt=""
             class="finale-storybook-img"
             loading="lazy"
             decoding="async"

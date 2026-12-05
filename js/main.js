@@ -124,10 +124,21 @@
     const allLinks = document.querySelectorAll('.chapter-link, .mobile-chapter-link');
 
     if (header) {
+      let lastScrolled = false;
+      let scrollRafPending = false;
       window.addEventListener(
         'scroll',
         () => {
-          header.classList.toggle('is-scrolled', window.scrollY > 40);
+          if (scrollRafPending) return;
+          scrollRafPending = true;
+          window.requestAnimationFrame(() => {
+            const isScrolled = window.scrollY > 40;
+            if (isScrolled !== lastScrolled) {
+              lastScrolled = isScrolled;
+              header.classList.toggle('is-scrolled', isScrolled);
+            }
+            scrollRafPending = false;
+          });
         },
         { passive: true }
       );
@@ -321,20 +332,52 @@
     }
   };
 
-  /* Control de animaciones fuera de pantalla (Optimización Android First) */
+  /* Control de animaciones fuera de pantalla + revelado fluido CSS en móviles */
   const initOffscreenAnimationControl = () => {
     if (!('IntersectionObserver' in window)) return;
     const sections = document.querySelectorAll('#hero, .section-chapter, #cierre');
-    if (!sections.length) return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          entry.target.classList.toggle('is-offscreen', !entry.isIntersecting);
+    if (sections.length) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            entry.target.classList.toggle('is-offscreen', !entry.isIntersecting);
+          });
+        },
+        { rootMargin: '120px 0px 120px 0px', threshold: 0.01 }
+      );
+      sections.forEach((sec) => observer.observe(sec));
+    }
+
+    // En modo compositor móvil: revelado suave 100% GPU (opacity + translate3d) sin GSAP ScrollTrigger
+    if (
+      document.body.classList.contains('is-mobile-compositor') &&
+      !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      const revealBlocks = document.querySelectorAll('.reveal-block');
+      if (revealBlocks.length) {
+        const revealObserver = new IntersectionObserver(
+          (entries, obs) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.remove('is-pending-reveal');
+                entry.target.classList.add('is-revealed-mobile');
+                obs.unobserve(entry.target);
+              }
+            });
+          },
+          { rootMargin: '0px 0px -6% 0px', threshold: 0.05 }
+        );
+        revealBlocks.forEach((el) => {
+          const rect = el.getBoundingClientRect();
+          if (rect.top > window.innerHeight * 0.96) {
+            el.classList.add('is-pending-reveal');
+            revealObserver.observe(el);
+          } else {
+            el.classList.add('is-revealed-mobile');
+          }
         });
-      },
-      { rootMargin: '120px 0px 120px 0px', threshold: 0.01 }
-    );
-    sections.forEach((sec) => observer.observe(sec));
+      }
+    }
   };
 
   /* =========================================================================

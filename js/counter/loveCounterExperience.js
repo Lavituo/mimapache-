@@ -17,6 +17,7 @@
 
   const state = {
     initialized: false,
+    isSectionVisible: true,
     tickTimer: null,
     messageTimer: null,
     celebrationTimer: null,
@@ -28,6 +29,9 @@
     currentMessageIdx: 0,
     knownReachedIds: new Set(),
   };
+
+  const isMobileLite = () =>
+    window.innerWidth < 900 || (document.body && document.body.classList.contains('is-mobile-compositor'));
 
   const padTwo = (n) => String(n).padStart(2, '0');
   const formatNumberEs = (n) => Number(n || 0).toLocaleString('es-PY');
@@ -52,13 +56,14 @@
   };
 
   const pulseUnit = (unitEl) => {
-    if (!unitEl || prefersReducedMotion()) return;
+    if (!unitEl || prefersReducedMotion() || isMobileLite()) return;
     unitEl.classList.remove('is-ticking');
-    void unitEl.offsetWidth;
-    unitEl.classList.add('is-ticking');
-    window.setTimeout(() => {
-      unitEl.classList.remove('is-ticking');
-    }, 340);
+    window.requestAnimationFrame(() => {
+      unitEl.classList.add('is-ticking');
+      window.setTimeout(() => {
+        unitEl.classList.remove('is-ticking');
+      }, 320);
+    });
   };
 
   const renderMilestones = (milestones, { celebrateNew = false } = {}) => {
@@ -194,10 +199,15 @@
 
   const scheduleNextTick = () => {
     window.clearTimeout(state.tickTimer);
+    if (isMobileLite() && !state.isSectionVisible) {
+      return;
+    }
     const now = Date.now();
     const delay = Math.max(120, 1000 - (now % 1000) + 15);
     state.tickTimer = window.setTimeout(() => {
-      renderClock(Date.now());
+      if (!document.hidden && (!isMobileLite() || state.isSectionVisible)) {
+        renderClock(Date.now());
+      }
       scheduleNextTick();
     }, delay);
   };
@@ -279,15 +289,21 @@
     state.sectionObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
+          state.isSectionVisible = entry.isIntersecting;
           if (window.UniverseController && typeof window.UniverseController.setCounterFocus === 'function') {
             window.UniverseController.setCounterFocus(entry.isIntersecting);
           }
           if (entry.isIntersecting) {
             sectionEl.classList.add('is-in-view');
+            renderClock(Date.now());
+            scheduleNextTick();
+          } else if (isMobileLite()) {
+            window.clearTimeout(state.tickTimer);
+            state.tickTimer = null;
           }
         });
       },
-      { threshold: 0.2 }
+      { rootMargin: '140px 0px 140px 0px', threshold: 0.05 }
     );
 
     state.sectionObserver.observe(sectionEl);

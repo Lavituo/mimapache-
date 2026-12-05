@@ -112,23 +112,32 @@ body.is-mobile-compositor .cosmos-backdrop {
   background: linear-gradient(180deg, #261336 0%, #3B2050 56%, #231130 100%);
 }
 
-/* Escena ilustrada principal de los dos mapaches */
+/* Escena ilustrada principal de los dos mapaches (visible al instante con respaldo JPEG progresivo) */
 .hero-storybook-scene {
   position: absolute;
   inset: 0;
   z-index: 1;
   pointer-events: none;
   overflow: hidden;
+  background: url('../assets/images/mapaches-hero.jpg?v=3') center 84% / cover no-repeat;
 }
 
 .hero-storybook-art {
   position: absolute;
   inset: 0;
+  display: block;
   width: 100%;
   height: 100%;
-  opacity: 0;
-  transform: scale(1.045);
-  animation: mmHeroArtReveal 1.3s var(--mm-ease-out) 0.35s forwards;
+  opacity: 1;
+  transform: scale(1);
+  animation: mmHeroArtReveal 1.15s var(--mm-ease-out) both;
+}
+
+.story-illustration-picture,
+.finale-storybook-art {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .hero-storybook-img {
@@ -392,15 +401,22 @@ body.is-mobile-compositor .cosmos-backdrop {
   color: var(--mm-blush);
 }
 
-/* Mantener oculto visualmente el iframe de YouTube en escritorio y casi imperceptible en móvil sin oclusión */
+/* Mantener oculto visualmente el iframe de YouTube en escritorio y SIN oclusión en móvil */
 .yt-mount-shell {
   opacity: 0.003;
+  z-index: 25;
+  width: 200px;
+  height: 113px;
+  contain: strict;
+  transform: translateZ(0);
 }
 
 @media (max-width: 900px) {
   .yt-mount-shell {
-    opacity: 0.012;
-    z-index: 2;
+    width: 200px;
+    height: 113px;
+    opacity: 0.015;
+    z-index: 25;
   }
 }
 
@@ -911,7 +927,7 @@ body.is-mobile-compositor .cosmos-backdrop {
 }
 
 @keyframes mmHeroArtReveal {
-  from { opacity: 0; transform: scale(1.045); }
+  from { opacity: 0.92; transform: scale(1.03); }
   to { opacity: 1; transform: scale(1); }
 }
 
@@ -951,6 +967,170 @@ body.is-mobile-compositor .cosmos-backdrop {
 .is-offscreen .love-envelope-hit,
 .is-offscreen .love-envelope__seal {
   animation-play-state: paused !important;
+}
+
+/* ==========================================================================
+   10. MODO ULTRA-FLUIDO 60 FPS EN MÓVILES (ZERO BLUR / ZERO REFLOW / LOW LAYERS)
+   ========================================================================== */
+
+/* Barra de progreso del reproductor en compositor puro (transform en lugar de width) */
+.music-dock__bar-fill {
+  width: 100% !important;
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+/* Transición CSS pura de letras sincronizadas en móvil (sin GSAP ni partículas DOM) */
+body.is-mobile-compositor .lyrics-experience {
+  opacity: 0;
+  transition: opacity 280ms var(--mm-ease-out);
+}
+
+body.is-mobile-compositor .lyrics-experience.is-active {
+  opacity: 1;
+}
+
+body.is-mobile-compositor .lyrics-experience .lyrics-main-text,
+body.is-mobile-compositor .lyrics-experience .lyrics-dedication-text {
+  opacity: 0;
+  transform: translate3d(0, 10px, 0);
+  transition: opacity 320ms var(--mm-ease-out), transform 320ms var(--mm-ease-out);
+}
+
+body.is-mobile-compositor .lyrics-experience.is-active .lyrics-main-text,
+body.is-mobile-compositor .lyrics-experience.is-active .lyrics-dedication-text {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Revelado progresivo 100% CSS compositor para capítulos en móvil */
+body.is-mobile-compositor .reveal-block {
+  transition: opacity 520ms var(--mm-ease-out), transform 520ms var(--mm-ease-out);
+}
+
+body.is-mobile-compositor .reveal-block.is-pending-reveal {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+}
+
+body.is-mobile-compositor .reveal-block.is-revealed-mobile {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@media (max-width: 900px), (pointer: coarse) {
+  .hero-storybook-scene {
+    background-image: url('../assets/images/mapaches-hero-mobile.jpg?v=3');
+    background-position: center 92%;
+  }
+
+  /* Eliminar TODOS los backdrop-filter y filter: blur/drop-shadow en móvil para 60 FPS reales */
+  *,
+  *::before,
+  *::after {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  .lyrics-experience__aura,
+  .lyrics-finale-crest__halo,
+  .musical-intro__halo,
+  .promise-halo,
+  .letter-warm-glow,
+  .finale-north-star__halo,
+  .plate-backlight,
+  .hero-cloud-band,
+  .horizon-mist,
+  .album-photo-frame__glow,
+  .love-envelope__shadow,
+  .letter-photo-frame__glow,
+  .photo-modal__ambient,
+  .counter-section::before,
+  .universe-quote-aura,
+  .floating-phrases-layer {
+    display: none !important;
+  }
+
+  svg,
+  svg g,
+  .promise-heart-beat,
+  .constellation-nodes,
+  .floating-whisper,
+  .lyrics-main-text,
+  .lyrics-dedication-text,
+  .love-envelope__fold--bottom,
+  .love-envelope__flap-front {
+    filter: none !important;
+  }
+
+  /* Reducir capas compositor GPU de 57 a 0 para máxima fluidez 60 FPS en móvil */
+  .cosmos-poster,
+  .glow-heart-dot,
+  .scroll-progress-bar,
+  .memory-card,
+  .memory-album__spread,
+  .love-letter-stage,
+  .love-envelope-hit,
+  .lyrics-main-text,
+  .lyrics-dedication-text,
+  .floating-whisper {
+    will-change: auto !important;
+  }
+
+  .glow-heart-dot--3,
+  .glow-heart-dot--4 {
+    display: none !important;
+  }
+
+  .m-star {
+    box-shadow: none !important;
+    will-change: auto !important;
+  }
+
+  .m-star--7,
+  .m-star--8,
+  .m-star--9,
+  .m-star--10,
+  .m-star--11,
+  .m-star--12,
+  .m-petal--5,
+  .m-petal--6,
+  .m-petal--7,
+  .m-petal--8 {
+    display: none !important;
+  }
+
+  .m-petal {
+    will-change: auto !important;
+  }
+
+  /* Aislamiento de renderizado por capítulo: cero costo de pintado fuera de pantalla */
+  .section-chapter {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 760px;
+  }
+
+  /* Superficies sólidas elegantes que sustituyen backdrop-filter sin costo GPU */
+  .site-header.is-scrolled,
+  .mobile-drawer {
+    background: rgba(29, 14, 40, 0.96) !important;
+  }
+
+  .music-dock__bar,
+  .music-dock__tray,
+  .music-autoplay-hint {
+    background: rgba(34, 16, 48, 0.94) !important;
+  }
+
+  .musical-intro__veil,
+  .photo-modal__backdrop,
+  .secret-modal__backdrop {
+    background: rgba(18, 8, 28, 0.9) !important;
+  }
+
+  .gallery-mode-switch {
+    background: rgba(38, 19, 54, 0.9) !important;
+  }
 }
 
 /* ==========================================================================

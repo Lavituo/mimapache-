@@ -65,6 +65,8 @@
     heartTimer: null,
     loadTimeoutId: null,
     autoplayCheckTimer: null,
+    spontaneousRecoveryTimer: null,
+    spontaneousRecoveries: [],
     authorizedLyrics: [...AUTHORIZED_LYRIC_FRAGMENTS],
     lastLyricText: '',
     isScrubbing: false,
@@ -185,16 +187,23 @@
   const syncProgressVisuals = (current, duration) => {
     const safeDur = Number.isFinite(duration) && duration > 0 ? duration : DEFAULT_DURATION_SEC;
     const safeCur = Number.isFinite(current) && current >= 0 ? Math.min(current, safeDur) : 0;
-    const pct = Math.min(100, Math.max(0, (safeCur / safeDur) * 100));
+    const ratio = Math.min(1, Math.max(0, safeCur / safeDur));
+    const pct = ratio * 100;
+
+    // Barra compacta siempre en compositor GPU puro (transform: scaleX, cero layout reflow)
+    if (state.dom.barFill) {
+      state.dom.barFill.style.transform = `scaleX(${ratio.toFixed(4)})`;
+    }
+
+    // Evitar escrituras DOM innecesarias en controles ocultos mientras la bandeja está colapsada
+    const isCollapsed = Boolean(state.dom.root && state.dom.root.classList.contains('is-collapsed'));
+    if (isCollapsed) return;
 
     if (state.dom.progressBar) {
       state.dom.progressBar.style.width = `${pct.toFixed(2)}%`;
     }
     if (state.dom.progressThumb) {
       state.dom.progressThumb.style.left = `${pct.toFixed(2)}%`;
-    }
-    if (state.dom.barFill) {
-      state.dom.barFill.style.width = `${pct.toFixed(2)}%`;
     }
     if (state.dom.elapsedClock) {
       state.dom.elapsedClock.textContent = formatClock(safeCur);
@@ -398,8 +407,8 @@
   const startActiveLoops = () => {
     stopActiveLoops();
     const compact = isCompactMobile();
-    // En móvil refrescar la barra de progreso 1 vez/segundo para cero interferencia con el decodificador de audio
-    state.progressTimer = window.setInterval(updateProgressUI, compact ? 1000 : 450);
+    // En móvil refrescar la cápsula cada 1.2s con transform puro para cero contención con audio YouTube
+    state.progressTimer = window.setInterval(updateProgressUI, compact ? 1200 : 450);
     if (!compact) {
       emitPlayerHeart();
       state.heartTimer = window.setInterval(emitPlayerHeart, 1150);
@@ -578,9 +587,29 @@
         setPlayingUI(false, 'PAUSED');
         setStatus('En pausa');
         updateProgressUI();
+        // Si Android/YouTube emite una pausa espontánea sin que el usuario pausara ni ocultara la pestaña, reanudar una vez (máx 2/min)
+        if (!state.userPaused && !document.hidden && !state.hasError && state.hasUserInteracted && state.isReady && state.player) {
+          const now = Date.now();
+          state.spontaneousRecoveries = state.spontaneousRecoveries.filter((t) => now - t < 60000);
+          if (state.spontaneousRecoveries.length < 2) {
+            state.spontaneousRecoveries.push(now);
+            window.clearTimeout(state.spontaneousRecoveryTimer);
+            state.spontaneousRecoveryTimer = window.setTimeout(() => {
+              if (!state.userPaused && !document.hidden && !state.hasError && state.player && state.isReady) {
+                try {
+                  logEvent('SPONTANEOUS_PAUSE_RECOVERED');
+                  state.player.playVideo();
+                } catch {
+                  // Ignorar si no es recuperable
+                }
+              }
+            }, 420);
+          }
+        }
         break;
       case BUFFERING:
         state.playbackState = 'BUFFERING';
+        state.lastEmittedState = 'BUFFERING';
         setStatus('Cargando...');
         break;
       case ENDED:
@@ -639,9 +668,11 @@
       enablejsapi: 1,
       fs: 0,
       iv_load_policy: 3,
+      cc_load_policy: 0,
       modestbranding: 1,
       playsinline: 1,
       rel: 0,
+      vq: 'small',
     };
 
     if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
@@ -656,7 +687,7 @@
 
     try {
       state.player = new window.YT.Player('yt-player-host', {
-        height: '200',
+        height: '113',
         width: '200',
         videoId: VIDEO_ID,
         playerVars,
@@ -862,6 +893,9 @@
       'aria-label',
       collapsed ? 'Expandir reproductor musical' : 'Minimizar reproductor musical'
     );
+    if (!collapsed && state.isReady) {
+      updateProgressUI();
+    }
   };
 
   const bindControls = () => {

@@ -166,7 +166,7 @@
           }
           syncToTime(currentTime, { isPaused: false });
         }
-      }, 200);
+      }, 260);
       return;
     }
 

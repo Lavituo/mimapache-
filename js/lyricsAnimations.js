@@ -13,7 +13,8 @@
 
   const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
   const prefersReducedMotion = () => reducedMotionQuery.matches;
-  const isCompactViewport = () => window.innerWidth < 768;
+  const isCompactViewport = () =>
+    window.innerWidth < 900 || (document.body && document.body.classList.contains('is-mobile-compositor'));
 
   const state = {
     particleTimer: null,
@@ -145,7 +146,7 @@
     state.activeChoreography = choreography;
     state.activeIsFinale = isFinale;
     stopParticleSpawner();
-    if (!layer || prefersReducedMotion()) return;
+    if (!layer || prefersReducedMotion() || isCompactViewport()) return;
 
     const burst = isCompactViewport() ? (isFinale ? 5 : 3) : (isFinale ? 9 : 6);
     for (let i = 0; i < burst; i += 1) {
@@ -196,22 +197,17 @@
     }
 
     if (compact) {
-      window.gsap.set([ornamentEl, textEl, ruleEl, dedicationEl].filter(Boolean), {
-        clearProps: 'filter,clipPath,letterSpacing,transform,opacity',
+      // En móviles: transición 100% CSS compositor sin GSAP ni partículas DOM para cero lag y audio continuo
+      [stageEl, ornamentEl, textEl, ruleEl, dedicationEl].filter(Boolean).forEach((el) => {
+        el.style.opacity = '';
+        el.style.transform = '';
+        el.style.filter = '';
       });
-      const tlMobile = window.gsap.timeline({ defaults: { ease: 'power2.out' } });
-      tlMobile.fromTo(stageEl, { opacity: 0 }, { opacity: 1, duration: 0.34 });
-      if (textEl) {
-        tlMobile.fromTo(textEl, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.38 }, '-=0.2');
-      }
-      if (ruleEl) {
-        tlMobile.fromTo(ruleEl, { opacity: 0, scaleX: 0.25 }, { opacity: 1, scaleX: 1, duration: 0.32 }, '-=0.22');
-      }
-      if (dedicationEl) {
-        tlMobile.fromTo(dedicationEl, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.36 }, '-=0.22');
-      }
-      state.activeTweens.push(tlMobile);
-      startParticles(particleLayer, { choreography, isFinale: false });
+      stageEl.hidden = false;
+      stageEl.classList.remove('is-exiting');
+      window.requestAnimationFrame(() => {
+        stageEl.classList.add('is-active');
+      });
       return;
     }
 
@@ -400,11 +396,15 @@
 
     stageEl.classList.add('is-exiting');
 
-    if (prefersReducedMotion() || typeof window.gsap === 'undefined') {
+    if (prefersReducedMotion() || isCompactViewport() || typeof window.gsap === 'undefined') {
       stageEl.classList.remove('is-active', 'is-exiting');
-      stageEl.hidden = true;
-      clearParticles();
-      if (typeof onComplete === 'function') onComplete();
+      window.setTimeout(() => {
+        if (!stageEl.classList.contains('is-active')) {
+          stageEl.hidden = true;
+          clearParticles();
+          if (typeof onComplete === 'function') onComplete();
+        }
+      }, prefersReducedMotion() ? 20 : 280);
       return;
     }
 
@@ -447,11 +447,11 @@
       window.NuestraHistoriaAnimaciones.triggerStarShower();
     }
 
-    if (prefersReducedMotion() || typeof window.gsap === 'undefined') {
+    if (prefersReducedMotion() || isCompactViewport() || typeof window.gsap === 'undefined') {
       [stageEl, crestEl, textEl, ruleEl, dedicationEl, actionsEl].filter(Boolean).forEach((el) => {
-        el.style.opacity = '1';
-        el.style.transform = 'none';
-        el.style.filter = 'none';
+        el.style.opacity = '';
+        el.style.transform = '';
+        el.style.filter = '';
       });
       return;
     }
