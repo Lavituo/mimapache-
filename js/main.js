@@ -213,19 +213,24 @@
   };
 
   /* =========================================================================
-     4. FRASES DE AMOR Y MOTIVACIÓN (GENERADOR ALEATORIO SIN REPETICIÓN INMEDIATA)
+     4. 15 RAZONES PARA ELEGIRNOS (UNA RAZÓN POR VEZ + ANTERIOR/SIGUIENTE + PROGRESO)
      ========================================================================= */
   const initQuotes = () => {
     const themeEl = document.getElementById('spotlight-theme');
     const textEl = document.getElementById('spotlight-text');
     const indexReadoutEl = document.getElementById('quote-index-readout');
+    const progressFillEl = document.getElementById('reasons-progress-fill');
+    const dotsWrapEl = document.getElementById('reasons-dots');
+    const prevBtn = document.getElementById('btn-razon-prev');
+    const nextBtn = document.getElementById('btn-razon-next');
     const randomBtn = document.getElementById('btn-nueva-frase');
-    const cards = Array.from(document.querySelectorAll('.reason-card'));
 
-    if (!themeEl || !textEl || !randomBtn) return;
+    if (!themeEl || !textEl) return;
 
+    const total = QUOTES_LIBRARY.length;
     let currentIndex = 0;
     let remainingPool = [];
+    let switchTimer = null;
 
     const refillPool = (excludeIndex) => {
       remainingPool = QUOTES_LIBRARY.map((_, idx) => idx).filter((idx) => idx !== excludeIndex);
@@ -235,66 +240,101 @@
       }
     };
 
-    const syncCardHighlight = (index) => {
-      cards.forEach((card) => {
-        const cardIndex = Number(card.dataset.quoteIndex);
-        card.classList.toggle('is-highlighted', cardIndex === index);
-      });
+    const renderDots = () => {
+      if (!dotsWrapEl) return;
+      dotsWrapEl.innerHTML = '';
+      for (let i = 0; i < total; i += 1) {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = `reason-dot${i === currentIndex ? ' is-active' : ''}`;
+        dot.setAttribute('role', 'tab');
+        dot.setAttribute('aria-selected', String(i === currentIndex));
+        dot.setAttribute('aria-label', `Ver razón ${i + 1} de ${total}`);
+        dot.addEventListener('click', () => {
+          if (i !== currentIndex) displayQuote(i);
+        });
+        dotsWrapEl.appendChild(dot);
+      }
+    };
+
+    const syncProgress = (index) => {
+      const num = String(index + 1).padStart(2, '0');
+      const totalStr = String(total).padStart(2, '0');
       if (indexReadoutEl) {
-        const num = String(index + 1).padStart(2, '0');
-        const total = String(QUOTES_LIBRARY.length).padStart(2, '0');
-        indexReadoutEl.textContent = `${num} / ${total}`;
+        indexReadoutEl.textContent = `Razón ${num} de ${totalStr}`;
+      }
+      if (progressFillEl) {
+        progressFillEl.style.transform = `scaleX(${((index + 1) / total).toFixed(4)})`;
+      }
+      if (dotsWrapEl) {
+        dotsWrapEl.querySelectorAll('.reason-dot').forEach((dot, idx) => {
+          const active = idx === index;
+          dot.classList.toggle('is-active', active);
+          dot.setAttribute('aria-selected', String(active));
+        });
       }
     };
 
     const displayQuote = (index) => {
-      const item = QUOTES_LIBRARY[index];
+      const safeIndex = ((index % total) + total) % total;
+      const item = QUOTES_LIBRARY[safeIndex];
       if (!item) return;
-      currentIndex = index;
+      currentIndex = safeIndex;
 
+      window.clearTimeout(switchTimer);
       textEl.classList.add('is-switching');
-      window.setTimeout(() => {
+      switchTimer = window.setTimeout(() => {
         themeEl.textContent = item.topic;
         textEl.textContent = `“${item.text}”`;
         textEl.classList.remove('is-switching');
-        syncCardHighlight(index);
-      }, 170);
+        syncProgress(safeIndex);
+      }, 180);
     };
 
+    renderDots();
     refillPool(currentIndex);
-    syncCardHighlight(currentIndex);
+    syncProgress(currentIndex);
 
-    randomBtn.addEventListener('click', (event) => {
-      if (!remainingPool.length) {
-        refillPool(currentIndex);
-      }
-      const nextIndex = remainingPool.pop();
-      displayQuote(nextIndex);
+    if (prevBtn) {
+      prevBtn.addEventListener('click', () => displayQuote(currentIndex - 1));
+    }
 
-      const rect = randomBtn.getBoundingClientRect();
-      const x = event.clientX || rect.left + rect.width / 2;
-      const y = event.clientY || rect.top + rect.height / 2;
-      if (window.NuestraHistoriaAnimaciones) {
-        window.NuestraHistoriaAnimaciones.burstSparklesAt(x, y, 16);
-      }
-    });
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => displayQuote(currentIndex + 1));
+    }
 
-    cards.forEach((card) => {
-      const selectCard = () => {
-        const idx = Number(card.dataset.quoteIndex);
-        if (!Number.isNaN(idx) && idx !== currentIndex) {
-          displayQuote(idx);
+    if (randomBtn) {
+      randomBtn.addEventListener('click', (event) => {
+        if (!remainingPool.length) {
+          refillPool(currentIndex);
         }
-      };
+        const nextIndex = remainingPool.pop();
+        displayQuote(nextIndex);
 
-      card.addEventListener('click', selectCard);
-      card.addEventListener('keydown', (event) => {
-        if (event.key === 'Enter' || event.key === ' ') {
-          event.preventDefault();
-          selectCard();
+        const rect = randomBtn.getBoundingClientRect();
+        const x = event.clientX || rect.left + rect.width / 2;
+        const y = event.clientY || rect.top + rect.height / 2;
+        if (window.NuestraHistoriaAnimaciones) {
+          window.NuestraHistoriaAnimaciones.burstSparklesAt(x, y, 14);
         }
       });
-    });
+    }
+  };
+
+  /* Control de animaciones fuera de pantalla (Optimización Android First) */
+  const initOffscreenAnimationControl = () => {
+    if (!('IntersectionObserver' in window)) return;
+    const sections = document.querySelectorAll('#hero, .section-chapter, #cierre');
+    if (!sections.length) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          entry.target.classList.toggle('is-offscreen', !entry.isIntersecting);
+        });
+      },
+      { rootMargin: '120px 0px 120px 0px', threshold: 0.01 }
+    );
+    sections.forEach((sec) => observer.observe(sec));
   };
 
   /* =========================================================================
@@ -459,6 +499,7 @@
     initQuotes();
     initLoveLetter();
     initFinaleActions();
+    initOffscreenAnimationControl();
   };
 
   if (document.readyState === 'loading') {

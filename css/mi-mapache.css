@@ -1,0 +1,1120 @@
+/* ==========================================================================
+   MI MAPACHE ♡ — ROMANTIC DREAMY CINEMATIC EXPERIENCE
+   Hoja modular de dirección artística, componentes editoriales, sistema de
+   animaciones en 3 categorías (Ambiental, Narrativo, Microinteracciones) y
+   optimización Android First desde 320px.
+   ========================================================================== */
+
+:root {
+  /* Paleta oficial Mi Mapache ♡ */
+  --mm-blush: #F5C5DC;
+  --mm-soft-pink: #EBA6CE;
+  --mm-lavender: #C8B4EE;
+  --mm-dream-purple: #9274BD;
+  --mm-deep-purple: #40244F;
+  --mm-night-plum: #21112C;
+  --mm-night-base: #190C24;
+  --mm-cream: #FFF8FC;
+  --mm-cream-muted: rgba(255, 248, 252, 0.86);
+  --mm-cream-subtle: rgba(255, 248, 252, 0.68);
+  --mm-ink-plum: #3B204B;
+  --mm-ink-soft: #634074;
+
+  /* Sincronización con tokens heredados */
+  --velvet-plum: var(--mm-night-base);
+  --velvet-deep: var(--mm-night-plum);
+  --mulberry-silk: var(--mm-deep-purple);
+  --orchid-soft: var(--mm-lavender);
+  --orchid-glow: var(--mm-dream-purple);
+  --peony-rose: var(--mm-soft-pink);
+  --blush-petal: var(--mm-blush);
+  --rose-gold: #F8D9E8;
+  --pearl-cream: var(--mm-cream);
+  --starlight: var(--mm-cream);
+  --starlight-muted: var(--mm-cream-muted);
+  --starlight-subtle: var(--mm-cream-subtle);
+  --champagne: var(--mm-blush);
+  --rose-glow: var(--mm-soft-pink);
+  --rose-soft: var(--mm-blush);
+
+  /* Tiempos y curvas naturales */
+  --mm-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --mm-ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --mm-ease-spring: cubic-bezier(0.34, 1.45, 0.64, 1);
+  --mm-dur-micro: 200ms;
+  --mm-dur-reveal: 680ms;
+  --mm-dur-section: 850ms;
+}
+
+/* Superficies del navegador */
+::selection {
+  background: rgba(235, 166, 206, 0.45);
+  color: var(--mm-cream);
+}
+
+html,
+body {
+  background-color: var(--mm-night-base);
+  color: var(--mm-cream);
+}
+
+/* Fondo base suave púrpura romántico + lavanda + rosa empolvado */
+.cosmos-scrim {
+  background:
+    radial-gradient(ellipse 84% 64% at 50% 38%, rgba(146, 116, 189, 0.16) 0%, rgba(64, 36, 79, 0.44) 56%, rgba(25, 12, 36, 0.84) 100%),
+    linear-gradient(180deg, rgba(25, 12, 36, 0.28) 0%, transparent 24%, transparent 74%, rgba(25, 12, 36, 0.72) 100%);
+}
+
+body.is-mobile-compositor .cosmos-backdrop {
+  background:
+    radial-gradient(ellipse 92% 58% at 24% 26%, rgba(235, 166, 206, 0.26) 0%, transparent 66%),
+    radial-gradient(ellipse 84% 58% at 78% 68%, rgba(146, 116, 189, 0.32) 0%, transparent 66%),
+    linear-gradient(180deg, #271436 0%, #371E48 48%, #20102C 100%);
+}
+
+/* Header refinado Mi Mapache ♡ */
+.scroll-progress-bar {
+  background: linear-gradient(90deg, var(--mm-blush) 0%, var(--mm-soft-pink) 50%, var(--mm-lavender) 100%);
+}
+
+.site-header.is-scrolled {
+  background: rgba(33, 17, 44, 0.9);
+  border-bottom-color: rgba(245, 197, 220, 0.22);
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.brand-mark__heart {
+  color: var(--mm-blush);
+  display: inline-flex;
+  align-items: center;
+  animation: mmHeartPulse 3.6s ease-in-out infinite;
+}
+
+/* ==========================================================================
+   3. HERO SECTION: ENTRADA CINEMATOGRÁFICA CON DOS MAPACHES (~3s SIN BLOQUEO)
+   ========================================================================== */
+
+.hero-cinema {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  padding-top: clamp(1.9rem, 4.4vh, 3.35rem);
+  padding-bottom: clamp(15rem, 36vh, 24rem);
+  overflow: hidden;
+  background: linear-gradient(180deg, #261336 0%, #3B2050 56%, #231130 100%);
+}
+
+/* Escena ilustrada principal de los dos mapaches */
+.hero-storybook-scene {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.hero-storybook-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transform: scale(1.045);
+  animation: mmHeroArtReveal 1.3s var(--mm-ease-out) 0.35s forwards;
+}
+
+.hero-storybook-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 84%;
+  display: block;
+}
+
+/* Velo de legibilidad superior para que el título siempre tenga contraste AA/AAA */
+.hero-storybook-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(31, 16, 44, 0.72) 0%,
+      rgba(45, 24, 62, 0.56) 36%,
+      rgba(45, 24, 62, 0.16) 64%,
+      rgba(25, 12, 36, 0.78) 100%
+    );
+}
+
+/* Nubes suaves desplazándose lentamente en dos planos (Categoría A: Ambiental) */
+.hero-cloud-band {
+  position: absolute;
+  left: -12%;
+  width: 124%;
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.hero-cloud-band--back {
+  bottom: 18%;
+  height: 22vh;
+  background: radial-gradient(ellipse 42% 60% at 24% 62%, rgba(200, 180, 238, 0.22) 0%, transparent 72%),
+              radial-gradient(ellipse 38% 58% at 78% 52%, rgba(245, 197, 220, 0.2) 0%, transparent 72%);
+  animation:
+    mmFadeIn 1.2s var(--mm-ease-out) 0.45s forwards,
+    mmCloudDriftRight 22s ease-in-out 0.45s infinite alternate;
+}
+
+.hero-cloud-band--front {
+  bottom: 0;
+  height: 18vh;
+  background: radial-gradient(ellipse 46% 72% at 68% 82%, rgba(235, 166, 206, 0.18) 0%, transparent 74%),
+              radial-gradient(ellipse 44% 70% at 22% 86%, rgba(146, 116, 189, 0.22) 0%, transparent 74%);
+  animation:
+    mmFadeIn 1.2s var(--mm-ease-out) 0.6s forwards,
+    mmCloudDriftLeft 18s ease-in-out 0.6s infinite alternate;
+}
+
+/* Corazones luminosos discretos en el Hero */
+.hero-glow-hearts {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.glow-heart-dot {
+  position: absolute;
+  color: var(--mm-blush);
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: mmFloatHeartSoft 14s ease-in-out infinite;
+}
+
+.glow-heart-dot--1 { left: 12%; top: 34%; animation-delay: 0.8s; animation-duration: 13s; }
+.glow-heart-dot--2 { right: 14%; top: 28%; color: var(--mm-lavender); animation-delay: 2.2s; animation-duration: 15s; }
+.glow-heart-dot--3 { left: 22%; bottom: 32%; animation-delay: 3.6s; animation-duration: 16s; }
+.glow-heart-dot--4 { right: 20%; bottom: 30%; color: var(--mm-cream); animation-delay: 1.5s; animation-duration: 14s; }
+
+/* Contenido central del Hero con coreografía secuencial (~3s, sin bloquear interacción) */
+.hero-content {
+  position: relative;
+  z-index: 4;
+  max-width: min(820px, 92vw);
+  margin: 0 auto;
+  text-align: center;
+}
+
+.hero-ornament {
+  opacity: 0;
+  animation: mmSlideFadeUp 0.7s var(--mm-ease-out) 0.7s forwards;
+}
+
+.hero-title {
+  margin-top: 0.45rem;
+  font-family: var(--font-editorial);
+  font-size: clamp(1.82rem, 3.45vw + 0.65rem, 3.2rem);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--mm-cream);
+  text-wrap: balance;
+  text-shadow: 0 8px 34px rgba(24, 11, 36, 0.94);
+  opacity: 0;
+  animation: mmSlideFadeUp 0.85s var(--mm-ease-out) 1.05s forwards;
+}
+
+.hero-title__heart {
+  display: inline-block;
+  color: var(--mm-blush);
+  vertical-align: middle;
+  margin-left: 0.16em;
+  transform: translateY(-0.06em);
+}
+
+.hero-subtitle {
+  margin: 0.65rem auto 0;
+  max-width: 58ch;
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-size: clamp(1.02rem, 1.35vw + 0.62rem, 1.38rem);
+  line-height: 1.4;
+  color: var(--mm-blush);
+  text-wrap: balance;
+  text-shadow: 0 4px 20px rgba(24, 11, 36, 0.92);
+  opacity: 0;
+  animation: mmSlideFadeUp 0.75s var(--mm-ease-out) 1.55s forwards;
+}
+
+.hero-dedication {
+  margin-top: 0.42rem;
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--mm-lavender);
+  opacity: 0;
+  animation: mmSlideFadeUp 0.65s var(--mm-ease-out) 1.85s forwards;
+}
+
+.hero-actions {
+  margin-top: 1.05rem;
+  opacity: 0;
+  animation: mmSlideFadeUp 0.75s var(--mm-ease-out) 2.15s forwards;
+}
+
+.hero-whisper {
+  margin-top: 0.62rem;
+  text-shadow: 0 2px 14px rgba(24, 11, 36, 0.95);
+}
+
+.hero-landscape {
+  display: none;
+}
+
+/* Botones principales unificados */
+.btn-couture,
+.btn-letter-open,
+.btn-whisper--rose {
+  background: linear-gradient(135deg, rgba(146, 116, 189, 0.42) 0%, rgba(235, 166, 206, 0.36) 100%);
+  border: 1px solid rgba(245, 197, 220, 0.72);
+  color: var(--mm-cream);
+  box-shadow: 0 14px 32px -14px rgba(24, 11, 36, 0.92), inset 0 1px 0 rgba(255, 248, 252, 0.26);
+}
+
+.btn-couture:hover,
+.btn-letter-open:hover,
+.btn-whisper--rose:hover {
+  background: linear-gradient(135deg, rgba(235, 166, 206, 0.52) 0%, rgba(146, 116, 189, 0.48) 100%);
+  border-color: var(--mm-cream);
+  transform: translateY(-2px);
+}
+
+.btn-couture:active,
+.btn-letter-open:active,
+.btn-whisper:active,
+.polaroid-nav-btn:active,
+.reason-nav-btn:active {
+  transform: scale(0.97);
+}
+
+.btn-letter-open {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+}
+
+.btn-letter-open__heart {
+  color: var(--mm-blush);
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   4. HISTORIA Y CONTADOR (ILUSTRACIÓN DE MAPACHES + PULSO DE CORAZÓN)
+   ========================================================================== */
+
+.story-editorial {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(2rem, 5vw, 4.4rem);
+  align-items: center;
+}
+
+.story-visual-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.35rem;
+}
+
+.story-illustration-frame {
+  position: relative;
+  width: min(100%, 440px);
+  border-radius: 26px;
+  padding: 10px;
+  background: linear-gradient(155deg, rgba(64, 36, 79, 0.78), rgba(33, 17, 44, 0.9));
+  border: 1px solid rgba(245, 197, 220, 0.34);
+  box-shadow: 0 26px 56px -22px rgba(15, 6, 24, 0.92);
+}
+
+.story-illustration-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 18px;
+  aspect-ratio: 840 / 627;
+  object-fit: cover;
+}
+
+.story-floral-corner {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  color: var(--mm-blush);
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+.story-floral-corner--tl { top: -14px; left: -14px; }
+.story-floral-corner--br { bottom: -14px; right: -14px; transform: rotate(180deg); }
+
+.story-date-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.5rem 1.2rem;
+  border-radius: 999px;
+  background: rgba(64, 36, 79, 0.64);
+  border: 1px solid rgba(245, 197, 220, 0.36);
+  color: var(--mm-blush);
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.story-paragraph:first-of-type::first-letter {
+  font-size: 3.1rem;
+  line-height: 0.78;
+  padding-top: 4px;
+  padding-right: 10px;
+  color: var(--mm-blush);
+}
+
+/* Mantener oculto visualmente el iframe de YouTube en escritorio y casi imperceptible en móvil sin oclusión */
+.yt-mount-shell {
+  opacity: 0.003;
+}
+
+@media (max-width: 900px) {
+  .yt-mount-shell {
+    opacity: 0.012;
+    z-index: 2;
+  }
+}
+
+/* Corazón central con pulso discreto en el contador */
+.counter-heart-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin: 0 auto 1.6rem;
+  max-width: 280px;
+}
+
+.counter-heart-divider__line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(245, 197, 220, 0.45), transparent);
+}
+
+.counter-central-heart {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--mm-blush);
+  background: rgba(64, 36, 79, 0.68);
+  border: 1px solid rgba(245, 197, 220, 0.45);
+  box-shadow: 0 6px 20px -6px rgba(235, 166, 206, 0.45);
+  animation: mmHeartPulse 3s ease-in-out infinite;
+}
+
+.celestial-chronometer {
+  border-top: 1px solid rgba(245, 197, 220, 0.24);
+  border-bottom: 1px solid rgba(245, 197, 220, 0.24);
+}
+
+.chrono-value {
+  color: var(--mm-cream);
+}
+
+.chrono-unit--seconds .chrono-value {
+  color: var(--mm-blush);
+}
+
+.chrono-label {
+  color: var(--mm-lavender);
+}
+
+/* ==========================================================================
+   5. GALERÍA DE RECUERDOS: ÁLBUM POLAROID ROMÁNTICO INTERACTIVO
+   ========================================================================== */
+
+.gallery-section {
+  position: relative;
+}
+
+.cinema-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.6rem, 3.2vw, 2.8rem);
+  align-items: start;
+  padding-top: 1rem;
+}
+
+.cinema-plate--1 { margin-top: 0.25rem; }
+.cinema-plate--2 { margin-top: 1.15rem; }
+.cinema-plate--3 { margin-top: 0.45rem; }
+
+/* Tarjeta Polaroid auténtica en papel crema cálido */
+.memory-card.polaroid-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 420ms var(--mm-ease-out), opacity 550ms var(--mm-ease-out);
+}
+
+.polaroid-sheet {
+  position: relative;
+  width: 100%;
+  padding: 13px 13px 22px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #FFFDFC 0%, #FFF5FA 100%);
+  box-shadow:
+    0 22px 42px -18px rgba(18, 7, 28, 0.78),
+    0 6px 14px -6px rgba(18, 7, 28, 0.48),
+    inset 0 0 0 1px rgba(235, 166, 206, 0.35);
+  transform: rotate(var(--polaroid-rot, 0deg));
+  transition: transform 360ms var(--mm-ease-out), box-shadow 360ms var(--mm-ease-out);
+}
+
+.memory-card.polaroid-card:nth-child(1) .polaroid-sheet { --polaroid-rot: -2deg; }
+.memory-card.polaroid-card:nth-child(2) .polaroid-sheet { --polaroid-rot: 1.4deg; }
+.memory-card.polaroid-card:nth-child(3) .polaroid-sheet { --polaroid-rot: -1.5deg; }
+
+.memory-card.polaroid-card.is-active-polaroid .polaroid-sheet,
+.memory-card.polaroid-card:hover .polaroid-sheet {
+  transform: rotate(0deg) translateY(-8px) scale(1.018);
+  box-shadow:
+    0 30px 56px -18px rgba(18, 7, 28, 0.88),
+    0 0 0 2px rgba(245, 197, 220, 0.65);
+}
+
+/* Cinta decorativa washi tape en la parte superior de la Polaroid */
+.polaroid-tape {
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  width: 78px;
+  height: 22px;
+  transform: translateX(-50%) rotate(var(--tape-rot, -3deg));
+  border-radius: 2px;
+  background: linear-gradient(90deg, rgba(245, 197, 220, 0.72), rgba(200, 180, 238, 0.72));
+  box-shadow: 0 2px 6px rgba(32, 16, 48, 0.2);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.memory-card.polaroid-card:nth-child(2) .polaroid-tape {
+  --tape-rot: 2.5deg;
+  background: linear-gradient(90deg, rgba(200, 180, 238, 0.76), rgba(235, 166, 206, 0.74));
+}
+
+/* Flor decorativa delicada en una esquina de la Polaroid */
+.polaroid-flower {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  width: 24px;
+  height: 24px;
+  color: var(--mm-soft-pink);
+  opacity: 0.78;
+  pointer-events: none;
+}
+
+.polaroid-card .memory-trigger {
+  width: 100%;
+  max-width: none;
+  display: block;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.polaroid-card .plate-backlight {
+  display: none;
+}
+
+.polaroid-card .memory-frame-inner {
+  display: block;
+  padding: 0;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+}
+
+.polaroid-card .memory-media {
+  aspect-ratio: 1 / 1.04;
+  border-radius: 2px;
+  overflow: hidden;
+  background: #231130;
+}
+
+.polaroid-card .memory-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 44%;
+  display: block;
+}
+
+.polaroid-card .memory-index-badge {
+  top: 8px;
+  left: 8px;
+  background: rgba(64, 36, 79, 0.78);
+  border-color: rgba(245, 197, 220, 0.52);
+  color: var(--mm-cream);
+}
+
+.polaroid-card .memory-meta {
+  margin-top: 14px;
+  padding: 0 6px;
+  text-align: center;
+}
+
+.polaroid-card .memory-meta__title {
+  margin: 0;
+  font-family: var(--font-editorial);
+  font-size: 1.24rem;
+  font-weight: 500;
+  color: var(--mm-ink-plum);
+  line-height: 1.2;
+}
+
+.polaroid-card .memory-meta__dedication {
+  margin: 0.35rem 0 0;
+  font-family: 'Caveat', var(--font-editorial), cursive;
+  font-size: 1.12rem;
+  font-weight: 500;
+  color: var(--mm-ink-soft);
+  line-height: 1.32;
+}
+
+/* Controles Anterior / Siguiente + Indicadores de posición del álbum Polaroid */
+.polaroid-controls {
+  margin-top: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.polaroid-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0.55rem 1.15rem;
+  border-radius: 999px;
+  background: rgba(64, 36, 79, 0.66);
+  border: 1px solid rgba(245, 197, 220, 0.38);
+  color: var(--mm-cream);
+  font-family: var(--font-ui);
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform var(--mm-dur-micro) var(--mm-ease-out), border-color 220ms ease, background-color 220ms ease;
+}
+
+.polaroid-nav-btn:hover {
+  border-color: var(--mm-blush);
+  background: rgba(146, 116, 189, 0.48);
+}
+
+.polaroid-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.polaroid-dot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 197, 220, 0.55);
+  background: rgba(245, 197, 220, 0.18);
+  cursor: pointer;
+  transition: width 260ms var(--mm-ease-out), background-color 240ms ease;
+}
+
+.polaroid-dot.is-active {
+  width: 28px;
+  background: linear-gradient(90deg, var(--mm-blush), var(--mm-lavender));
+  border-color: transparent;
+}
+
+/* ==========================================================================
+   6. SECCIÓN: 15 RAZONES PARA ELEGIRNOS (UNA RAZÓN POR VEZ + PROGRESO)
+   ========================================================================== */
+
+.reasons-stage {
+  position: relative;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: clamp(2rem, 4.5vw, 3.3rem) clamp(1.35rem, 4vw, 3rem);
+  border-radius: 26px;
+  text-align: center;
+  background: linear-gradient(160deg, rgba(64, 36, 79, 0.72) 0%, rgba(33, 17, 44, 0.86) 100%);
+  border: 1px solid rgba(245, 197, 220, 0.34);
+  box-shadow: 0 26px 58px -22px rgba(15, 6, 24, 0.9);
+}
+
+.reasons-stage__top {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.65rem 1.1rem;
+  margin-bottom: 1.5rem;
+}
+
+.reasons-counter-pill {
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(245, 197, 220, 0.16);
+  border: 1px solid rgba(245, 197, 220, 0.42);
+  color: var(--mm-blush);
+  font-family: var(--font-ui);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+.reasons-stage .universe-quote-topic {
+  margin: 0;
+  color: var(--mm-lavender);
+  font-size: 0.76rem;
+  letter-spacing: 0.18em;
+}
+
+.reasons-stage .universe-quote-text {
+  margin: 0 auto;
+  min-height: 4.6em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 34ch;
+  font-family: var(--font-editorial);
+  font-size: clamp(1.45rem, 2.7vw + 0.45rem, 2.25rem);
+  font-weight: 400;
+  line-height: 1.32;
+  color: var(--mm-cream);
+  transition: opacity 280ms var(--mm-ease-out), transform 320ms var(--mm-ease-out);
+}
+
+.reasons-stage .universe-quote-text.is-switching {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+/* Indicador de progreso (barra + 15 marcadores) */
+.reasons-progress-wrap {
+  margin: 1.8rem auto 0;
+  max-width: 440px;
+}
+
+.reasons-progress-track {
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(245, 197, 220, 0.16);
+  overflow: hidden;
+}
+
+.reasons-progress-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  transform: scaleX(0.0667);
+  background: linear-gradient(90deg, var(--mm-blush), var(--mm-soft-pink), var(--mm-lavender));
+  transition: transform 360ms var(--mm-ease-out);
+}
+
+.reasons-dots {
+  margin-top: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.42rem;
+}
+
+.reason-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border-radius: 50%;
+  border: none;
+  background: rgba(200, 180, 238, 0.28);
+  cursor: pointer;
+  transition: transform 220ms var(--mm-ease-spring), background-color 220ms ease;
+}
+
+.reason-dot.is-active {
+  background: var(--mm-blush);
+  transform: scale(1.45);
+}
+
+.reasons-nav-bar {
+  margin-top: 1.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.reason-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0.62rem 1.2rem;
+  border-radius: 999px;
+  background: rgba(33, 17, 44, 0.72);
+  border: 1px solid rgba(245, 197, 220, 0.42);
+  color: var(--mm-cream);
+  font-family: var(--font-ui);
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform var(--mm-dur-micro) var(--mm-ease-out), border-color 220ms ease, background-color 220ms ease;
+}
+
+.reason-nav-btn:hover {
+  border-color: var(--mm-blush);
+  background: rgba(146, 116, 189, 0.42);
+}
+
+.reason-nav-btn--random {
+  background: linear-gradient(135deg, rgba(235, 166, 206, 0.3), rgba(146, 116, 189, 0.34));
+  border-color: rgba(245, 197, 220, 0.62);
+}
+
+/* ==========================================================================
+   7. CARTA ROMÁNTICA: SOBRE ROSADO CON FLORES DECORATIVAS
+   ========================================================================== */
+
+.love-envelope-wrap {
+  position: relative;
+}
+
+.envelope-floral-spray {
+  position: absolute;
+  top: 50%;
+  width: 78px;
+  height: 112px;
+  color: var(--mm-blush);
+  opacity: 0.72;
+  pointer-events: none;
+  transform: translateY(-58%);
+}
+
+.envelope-floral-spray--left { left: -66px; }
+.envelope-floral-spray--right { right: -66px; transform: translateY(-58%) scaleX(-1); }
+
+.love-envelope__body {
+  background: linear-gradient(155deg, #FCE4F0 0%, #F5C5DC 56%, #EBA6CE 100%);
+  border: 1px solid rgba(255, 248, 252, 0.78);
+}
+
+.love-envelope__flap {
+  background: linear-gradient(175deg, #FFF0F7 0%, #F5C5DC 100%);
+}
+
+.love-envelope__seal {
+  background: radial-gradient(circle at 32% 28%, #EBA6CE 0%, #B84D84 58%, #6D2450 100%);
+  border: 1.5px solid rgba(255, 248, 252, 0.8);
+}
+
+/* ==========================================================================
+   8. FINAL CINEMATOGRÁFICO (DOS MAPACHES CONTEMPLANDO LA LUNA Y EL CIELO)
+   ========================================================================== */
+
+.finale-section {
+  position: relative;
+  min-height: 100svh;
+  background: linear-gradient(180deg, #251335 0%, #371C4B 52%, #1C0E28 100%);
+  padding-bottom: clamp(8rem, 16vh, 11rem);
+}
+
+.finale-storybook-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.finale-storybook-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 74%;
+  display: block;
+  opacity: 0.86;
+}
+
+.finale-storybook-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(25, 12, 36, 0.84) 0%,
+      rgba(42, 22, 58, 0.5) 42%,
+      rgba(36, 18, 52, 0.34) 74%,
+      rgba(22, 10, 32, 0.84) 100%
+    );
+}
+
+.finale-container {
+  position: relative;
+  z-index: 2;
+}
+
+.finale-heading {
+  text-shadow: 0 8px 30px rgba(18, 7, 28, 0.94);
+}
+
+/* ==========================================================================
+   9. CATEGORÍA A/B: ANIMACIONES CINEMATOGRÁFICAS Y CONTROL FUERA DE PANTALLA
+   ========================================================================== */
+
+@keyframes mmFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes mmHeroArtReveal {
+  from { opacity: 0; transform: scale(1.045); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes mmSlideFadeUp {
+  from { opacity: 0; transform: translate3d(0, 18px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes mmCloudDriftRight {
+  from { transform: translate3d(-2.5%, 0, 0); }
+  to { transform: translate3d(2.5%, -6px, 0); }
+}
+
+@keyframes mmCloudDriftLeft {
+  from { transform: translate3d(2.5%, 0, 0); }
+  to { transform: translate3d(-2.5%, 6px, 0); }
+}
+
+@keyframes mmHeartPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+@keyframes mmFloatHeartSoft {
+  0%, 100% { opacity: 0.22; transform: translate3d(0, 6px, 0) scale(0.92); }
+  50% { opacity: 0.72; transform: translate3d(6px, -12px, 0) scale(1.08); }
+}
+
+/* Pausar animaciones ambientales cuando una sección sale del viewport (Android First) */
+.is-offscreen .hero-cloud-band,
+.is-offscreen .glow-heart-dot,
+.is-offscreen .counter-central-heart,
+.is-offscreen .finale-north-star__halo,
+.is-offscreen .finale-north-star__ray,
+.is-offscreen .promise-orbit--outer,
+.is-offscreen .promise-orbit--inner,
+.is-offscreen .love-envelope-hit,
+.is-offscreen .love-envelope__seal {
+  animation-play-state: paused !important;
+}
+
+/* ==========================================================================
+   11. RESPONSIVE DEDICADO (TABLET, 412px, 390px, 375px, 360px, 320px)
+   ========================================================================== */
+
+@media (max-width: 960px) {
+  .story-editorial {
+    grid-template-columns: 1fr;
+    gap: 2.2rem;
+    text-align: center;
+  }
+
+  .story-prose {
+    text-align: center;
+  }
+
+  .story-date-mark {
+    justify-content: center;
+  }
+
+  .envelope-floral-spray {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .hero-cinema {
+    padding-top: clamp(2.1rem, 4.8vh, 3.2rem);
+    padding-bottom: 14.5rem;
+  }
+
+  .hero-storybook-img {
+    object-position: center 92%;
+  }
+
+  /* Álbum Polaroid dedicado en móvil: 1 Polaroid protagonista centrada con navegación cómoda */
+  .cinema-gallery {
+    display: block;
+    position: relative;
+    padding-top: 0.85rem;
+  }
+
+  .memory-card.polaroid-card {
+    display: none;
+    max-width: min(312px, 100%);
+    margin: 0 auto !important;
+  }
+
+  .memory-card.polaroid-card.is-active-polaroid {
+    display: flex;
+    animation: mmSlideFadeUp 0.42s var(--mm-ease-out) both;
+  }
+
+  .memory-card.polaroid-card.is-active-polaroid .polaroid-sheet {
+    transform: rotate(-1deg);
+  }
+
+  .reasons-stage {
+    padding: 1.75rem 1.1rem;
+    border-radius: 20px;
+  }
+
+  .reasons-stage .universe-quote-text {
+    min-height: 5.5em;
+    font-size: clamp(1.22rem, 5.2vw, 1.65rem);
+  }
+
+  .reasons-nav-bar {
+    gap: 0.55rem;
+  }
+
+  .reason-nav-btn {
+    padding: 0.55rem 0.95rem;
+    font-size: 0.72rem;
+  }
+}
+
+@media (max-width: 375px) {
+  .hero-cinema {
+    padding-top: 1.75rem;
+    padding-bottom: 12.5rem;
+  }
+
+  .hero-title {
+    font-size: clamp(1.42rem, 6.4vw, 1.82rem);
+    line-height: 1.15;
+  }
+
+  .hero-subtitle {
+    font-size: 0.9rem;
+    margin-top: 0.48rem;
+  }
+
+  .hero-dedication {
+    font-size: 0.68rem;
+    letter-spacing: 0.16em;
+  }
+
+  .hero-actions {
+    margin-top: 0.82rem;
+  }
+
+  .hero-actions .btn-couture {
+    padding: 0.78rem 1.2rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+  }
+
+  .hero-whisper {
+    font-size: 0.74rem;
+  }
+
+  .polaroid-sheet {
+    padding: 10px 10px 18px;
+  }
+
+  .polaroid-controls {
+    gap: 0.55rem;
+  }
+
+  .polaroid-nav-btn {
+    padding: 0.48rem 0.82rem;
+    font-size: 0.68rem;
+  }
+
+  .chrono-value {
+    font-size: clamp(1.85rem, 8.2vw, 2.5rem);
+  }
+
+  .chrono-label {
+    font-size: 0.58rem;
+    letter-spacing: 0.12em;
+  }
+
+  .counter-milestones-list {
+    grid-template-columns: 1fr;
+  }
+
+  .finale-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .finale-actions button {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-storybook-art,
+  .hero-cloud-band,
+  .hero-ornament,
+  .hero-title,
+  .hero-subtitle,
+  .hero-dedication,
+  .hero-actions {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+
+  .glow-heart-dot {
+    display: none !important;
+  }
+}

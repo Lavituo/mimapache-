@@ -17,6 +17,8 @@
   const state = {
     initialized: false,
     mode: 'gallery', // 'gallery' | 'album'
+    activePolaroidIndex: 0,
+    totalMemories: 0,
     hasRevealed: false,
     dom: null,
     viewer: null,
@@ -66,7 +68,8 @@
     const figure = document.createElement('figure');
     const plateMod = (index % 3) + 1;
     const parallaxSpeeds = [-16, 20, -12];
-    figure.className = `memory-card cinema-plate cinema-plate--${plateMod}${state.hasRevealed ? ' is-revealed' : ''}`;
+    const isActive = index === state.activePolaroidIndex;
+    figure.className = `memory-card polaroid-card cinema-plate cinema-plate--${plateMod}${state.hasRevealed ? ' is-revealed' : ''}${isActive ? ' is-active-polaroid' : ''}`;
     figure.dataset.photoIndex = String(index);
     figure.dataset.memoryId = String(memory.id);
     figure.dataset.parallaxSpeed = String(parallaxSpeeds[index % parallaxSpeeds.length]);
@@ -74,6 +77,14 @@
 
     const numLabel = String(index + 1).padStart(2, '0');
     const roseBacklight = index % 2 === 1 ? ' plate-backlight--rose' : '';
+
+    const sheet = document.createElement('div');
+    sheet.className = 'polaroid-sheet';
+
+    const tape = document.createElement('span');
+    tape.className = 'polaroid-tape';
+    tape.setAttribute('aria-hidden', 'true');
+    sheet.appendChild(tape);
 
     const triggerBtn = document.createElement('button');
     triggerBtn.type = 'button';
@@ -88,6 +99,8 @@
         <span class="memory-media">
           <img
             src="${memory.image}"
+            width="462"
+            height="1024"
             alt="${memory.title} — ${memory.dedication}"
             loading="lazy"
             decoding="async"
@@ -124,6 +137,7 @@
     }
 
     triggerBtn.addEventListener('click', () => {
+      setActivePolaroid(index);
       if (state.viewer) {
         state.viewer.open(index, triggerBtn);
       }
@@ -156,19 +170,68 @@
       figcaption.appendChild(descEl);
     }
 
-    figure.appendChild(triggerBtn);
-    figure.appendChild(figcaption);
+    const flower = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    flower.setAttribute('class', 'polaroid-flower');
+    flower.setAttribute('viewBox', '0 0 24 24');
+    flower.setAttribute('aria-hidden', 'true');
+    flower.innerHTML = '<circle cx="12" cy="7" r="3.2" fill="currentColor" opacity="0.72"/><circle cx="16.8" cy="10.5" r="3.2" fill="currentColor" opacity="0.72"/><circle cx="14.9" cy="16" r="3.2" fill="currentColor" opacity="0.72"/><circle cx="9.1" cy="16" r="3.2" fill="currentColor" opacity="0.72"/><circle cx="7.2" cy="10.5" r="3.2" fill="currentColor" opacity="0.72"/><circle cx="12" cy="12" r="2.2" fill="#FFF8FC"/>';
+
+    sheet.appendChild(triggerBtn);
+    sheet.appendChild(figcaption);
+    sheet.appendChild(flower);
+    figure.appendChild(sheet);
     return figure;
+  };
+
+  const setActivePolaroid = (nextIndex) => {
+    const total = state.totalMemories;
+    if (!total) return;
+    state.activePolaroidIndex = (nextIndex + total) % total;
+
+    if (state.dom && state.dom.gridEl) {
+      state.dom.gridEl.querySelectorAll('.polaroid-card').forEach((card, idx) => {
+        card.classList.toggle('is-active-polaroid', idx === state.activePolaroidIndex);
+      });
+    }
+    if (state.dom && state.dom.polaroidDotsEl) {
+      state.dom.polaroidDotsEl.querySelectorAll('.polaroid-dot').forEach((dot, idx) => {
+        const active = idx === state.activePolaroidIndex;
+        dot.classList.toggle('is-active', active);
+        dot.setAttribute('aria-selected', String(active));
+      });
+    }
+  };
+
+  const renderPolaroidDots = (total) => {
+    const dotsEl = state.dom && state.dom.polaroidDotsEl;
+    if (!dotsEl) return;
+    dotsEl.innerHTML = '';
+    for (let i = 0; i < total; i += 1) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `polaroid-dot${i === state.activePolaroidIndex ? ' is-active' : ''}`;
+      btn.setAttribute('role', 'tab');
+      btn.setAttribute('aria-selected', String(i === state.activePolaroidIndex));
+      btn.setAttribute('aria-label', `Ver recuerdo ${i + 1} de ${total}`);
+      btn.addEventListener('click', () => setActivePolaroid(i));
+      dotsEl.appendChild(btn);
+    }
   };
 
   const renderMemories = (memories) => {
     if (!state.dom || !state.dom.gridEl) return;
     const grid = state.dom.gridEl;
     grid.innerHTML = '';
+    state.totalMemories = memories.length;
+    if (state.activePolaroidIndex >= memories.length) {
+      state.activePolaroidIndex = 0;
+    }
 
     memories.forEach((memory, index) => {
       grid.appendChild(buildMemoryCard(memory, index));
     });
+
+    renderPolaroidDots(memories.length);
 
     if (window.lucide && typeof window.lucide.createIcons === 'function') {
       window.lucide.createIcons({ nodes: [grid] });
@@ -189,9 +252,10 @@
     const targetMode = nextMode === 'album' ? 'album' : 'gallery';
     state.mode = targetMode;
 
-    const { sectionEl, gridEl, albumWrapEl, galleryModeBtn, albumModeBtn } = state.dom || {};
+    const { sectionEl, gridEl, polaroidControlsEl, albumWrapEl, galleryModeBtn, albumModeBtn } = state.dom || {};
     if (sectionEl) sectionEl.dataset.galleryMode = targetMode;
     if (gridEl) gridEl.hidden = targetMode !== 'gallery';
+    if (polaroidControlsEl) polaroidControlsEl.hidden = targetMode !== 'gallery';
     if (albumWrapEl) albumWrapEl.hidden = targetMode !== 'album';
 
     if (galleryModeBtn) {
@@ -245,6 +309,10 @@
     state.dom = {
       sectionEl,
       gridEl,
+      polaroidControlsEl: document.getElementById('polaroid-controls'),
+      polaroidPrevBtn: document.getElementById('btn-polaroid-prev'),
+      polaroidNextBtn: document.getElementById('btn-polaroid-next'),
+      polaroidDotsEl: document.getElementById('polaroid-dots'),
       sparksLayer: document.getElementById('memory-sparks-layer'),
       milestoneEl: document.getElementById('memory-milestone-note'),
       galleryModeBtn: document.getElementById('btn-mode-gallery'),
@@ -300,6 +368,25 @@
     if (state.dom.albumModeBtn) {
       state.dom.albumModeBtn.addEventListener('click', () => setViewMode('album'));
     }
+    if (state.dom.polaroidPrevBtn) {
+      state.dom.polaroidPrevBtn.addEventListener('click', () => setActivePolaroid(state.activePolaroidIndex - 1));
+    }
+    if (state.dom.polaroidNextBtn) {
+      state.dom.polaroidNextBtn.addEventListener('click', () => setActivePolaroid(state.activePolaroidIndex + 1));
+    }
+
+    // Gesto táctil swipe horizontal para Polaroids en móviles
+    let touchStartX = 0;
+    gridEl.addEventListener('touchstart', (e) => {
+      if (e.touches && e.touches.length === 1) touchStartX = e.touches[0].clientX;
+    }, { passive: true });
+    gridEl.addEventListener('touchend', (e) => {
+      if (!e.changedTouches || !e.changedTouches.length) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(dx) > 42) {
+        setActivePolaroid(state.activePolaroidIndex + (dx < 0 ? 1 : -1));
+      }
+    }, { passive: true });
 
     renderMemories(window.memoryData.getMemories());
     state.unsubscribeData = window.memoryData.onChange(renderMemories);

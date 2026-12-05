@@ -1465,28 +1465,7 @@
   };
 
   const animateWelcomeIntro = () => {
-    if (prefersReducedMotion() || typeof window.gsap === 'undefined') return;
-    const targets = document.querySelectorAll('.hero-ornament, .hero-title, .hero-dedication, .hero-actions');
-    if (targets.length) {
-      window.gsap.from(targets, {
-        y: 24,
-        opacity: 0,
-        duration: 1.05,
-        stagger: 0.14,
-        ease: 'power3.out',
-        clearProps: 'transform,opacity',
-      });
-    }
-    const moon = document.querySelector('.hero-moon');
-    if (moon) {
-      window.gsap.from(moon, {
-        scale: 0.92,
-        opacity: 0,
-        duration: 1.4,
-        ease: 'power2.out',
-        clearProps: 'transform,opacity',
-      });
-    }
+    // La secuencia cinematográfica de entrada (~3s) corre en GPU vía css/mi-mapache.css sin bloquear clics
   };
 
   const getVisualDiagnostics = () => ({
